@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>English Games | Plataforma educativa</title>
+  <style>
+    :root {
+      --bg: #0b1220; --panel: #131f32; --panel2: #192940;
+      --text: #f4f7fb; --muted: #a8b5c7; --accent: #72e0b2;
+      --line: rgba(255,255,255,.09);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background: radial-gradient(circle at 15% 0%, #1b3850 0, transparent 32%),
+                  radial-gradient(circle at 100% 20%, #263252 0, transparent 28%), var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header { padding: 28px 0; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.3px; }
+    .brand-mark { width:42px; height:42px; display:grid; place-items:center; border-radius:14px; background:var(--accent); color:#10231f; font-size:22px; }
+    .status { color:var(--accent); font-size:13px; border:1px solid rgba(114,224,178,.25); padding:8px 12px; border-radius:99px; }
+    .hero { padding:64px 0 42px; max-width:760px; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; font-size:12px; letter-spacing:2px; font-weight:800; }
+    h1 { font-size:clamp(38px, 6vw, 68px); line-height:1.02; margin:16px 0; letter-spacing:-2.5px; }
+    .hero p { color:var(--muted); font-size:18px; line-height:1.7; max-width:650px; margin:0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:20px; margin:28px 0 18px; }
+    h2 { font-size:23px; margin:0; }
+    .count { color:var(--muted); font-size:13px; }
+    .games { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-bottom:64px; }
+    .card { position:relative; overflow:hidden; min-height:230px; padding:25px; background:linear-gradient(145deg, rgba(25,41,64,.98), rgba(17,29,46,.98)); border:1px solid var(--line); border-radius:22px; display:flex; flex-direction:column; }
+    .card:before { content:""; position:absolute; width:180px; height:180px; right:-70px; top:-80px; border-radius:50%; background:var(--glow); opacity:.12; }
+    .topline { display:flex; align-items:center; justify-content:space-between; position:relative; }
+    .emoji { width:48px; height:48px; display:grid; place-items:center; border-radius:15px; background:rgba(255,255,255,.08); font-size:25px; }
+    .tag { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:1px; }
+    h3 { font-size:22px; margin:20px 0 8px; position:relative; }
+    .card p { color:var(--muted); line-height:1.55; margin:0 0 22px; font-size:14px; position:relative; }
+    .launch { margin-top:auto; display:inline-flex; align-items:center; gap:9px; width:max-content; text-decoration:none; color:#10231f; background:var(--accent); font-weight:800; font-size:13px; padding:11px 16px; border-radius:11px; transition:transform .18s, filter .18s; position:relative; }
+    .launch:hover { transform:translateY(-2px); filter:brightness(1.06); }
+    footer { border-top:1px solid var(--line); padding:22px 0 34px; color:var(--muted); font-size:12px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    @media(max-width:700px) { .games { grid-template-columns:1fr; } .hero { padding-top:42px; } header { align-items:flex-start; flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><div class="brand-mark">✦</div><span>ENGLISH GAMES</span></div>
+      <div class="status">● Plataforma lista para jugar</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">Learn · Play · Improve</div>
+        <h1>Aprender inglés<br>también es un juego.</h1>
+        <p>Explora los juegos, acepta los retos y practica tu inglés de una forma dinámica. Elige una experiencia para comenzar.</p>
+      </section>
+
+      <section aria-labelledby="games-title">
+        <div class="section-head">
+          <h2 id="games-title">Biblioteca de juegos</h2>
+          <span class="count">4 experiencias disponibles</span>
+        </div>
+        <div class="games">
+          <article class="card" style="--glow:#f6c85f">
+            <div class="topline"><div class="emoji">✍️</div><span class="tag">Predictions · Future</span></div>
+            <h3>BASTA!</h3>
+            <p>Compite y pon a prueba tu vocabulario y tus predicciones sobre el futuro.</p>
+            <a class="launch" href="/games/basta/">Jugar ahora <span>→</span></a>
+          </article>
+
+          <article class="card" style="--glow:#b38cff">
+            <div class="topline"><div class="emoji">🕵️</div><span class="tag">Grammar · Was & Were</span></div>
+            <h3>The Impostor</h3>
+            <p>Descubre quién es el impostor mientras practicas cómo construir pistas usando was y were.</p>
+            <a class="launch" href="/games/impostor/impostor_was_were_project/">Jugar ahora <span>→</span></a>
+          </article>
+
+          <article class="card" style="--glow:#72e0b2">
+            <div class="topline"><div class="emoji">🎲</div><span class="tag">Grammar · Modal Verbs</span></div>
+            <h3>English Monopoly</h3>
+            <p>Avanza por el tablero y practica los verbos modales durante la partida.</p>
+            <a class="launch" href="/games/monopoly/">Jugar ahora <span>→</span></a>
+          </article>
+
+          <article class="card" style="--glow:#ff927e">
+            <div class="topline"><div class="emoji">⚔️</div><span class="tag">Grammar · Past Tense</span></div>
+            <h3>Past Tense Quest</h3>
+            <p>Supera desafíos y demuestra lo que sabes sobre los verbos en pasado.</p>
+            <a class="launch" href="/games/quest/">Jugar ahora <span>→</span></a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>English Games · Plataforma educativa</span>
+      <span>Un espacio para aprender jugando.</span>
+    </footer>
+  </div>
+</body>
+</html>

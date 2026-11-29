@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BASTA! Future Predictions Edition</title>
+<style>
+:root{--red:#ed2929;--dark:#b90f20;--blue:#087fc5;--yellow:#ffeb26;--ink:#171717}*{box-sizing:border-box}body{margin:0;background:#fff7eb;color:var(--ink);font-family:Arial,sans-serif}header{background:linear-gradient(115deg,var(--red),#ff4a32);color:#fff;padding:18px 22px;border-bottom:7px solid var(--blue)}.head,main{max-width:1250px;margin:auto}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.logo{font-size:clamp(2.5rem,6vw,4rem);font-weight:1000;font-style:italic;text-shadow:3px 4px #111}.logo span{color:var(--yellow)}main{padding:22px 14px 40px}.panel{background:white;border:3px solid #171717;border-radius:17px;padding:17px;margin-bottom:20px;box-shadow:0 6px 0 #0002}.setup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end}label{display:block;font-weight:900;margin-bottom:6px}input,select{width:100%;border:2px solid #222;border-radius:9px;padding:10px;font:inherit}button{cursor:pointer;border:3px solid #171717;border-radius:11px;padding:11px 15px;font-weight:900;box-shadow:0 4px 0 #171717}button:active{transform:translateY(3px);box-shadow:0 1px #171717}button:disabled{opacity:.45;cursor:not-allowed}.red{background:var(--red);color:white}.blue{background:var(--blue);color:white}.yellow{background:var(--yellow)}.layout{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.3fr);gap:20px}.title{font-size:1.3rem;text-transform:uppercase;font-weight:1000;margin:0 0 14px}.wheel-wrap{width:min(100%,340px);aspect-ratio:1;margin:16px auto;position:relative}.wheel{position:absolute;inset:0;border-radius:50%;border:14px solid var(--red);outline:5px solid #111;background:var(--blue);transition:transform 2s cubic-bezier(.12,.78,.12,1)}.tile{position:absolute;width:28px;height:34px;display:grid;place-items:center;background:white;border:2px solid #222;border-radius:6px;font-weight:1000}.tile.used{background:#d1d5db;color:#6b7280;text-decoration:line-through;opacity:.42}.letters-status{margin:12px auto 0;max-width:440px;text-align:left;font-size:.86rem;line-height:1.9}.letter-chip{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 5px;margin:2px;border:1px solid #111;border-radius:6px;background:#e5f5ff;font-weight:900}.letter-chip.used-chip{background:#e5e7eb;color:#777;text-decoration:line-through;opacity:.75}.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:32%;aspect-ratio:1;border-radius:50%;background:white;border:7px solid var(--red);outline:3px solid #171717;display:grid;place-items:center;font-size:2rem;font-weight:1000;z-index:2}.pointer{position:absolute;z-index:3;top:-16px;left:50%;transform:translateX(-50%);border-left:17px solid transparent;border-right:17px solid transparent;border-top:34px solid var(--yellow)}.letter{text-align:center;font-size:2rem;color:var(--dark);font-weight:1000;margin:10px}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:center}.hint{background:#e5f5ff;border:2px dashed var(--blue);border-radius:10px;padding:12px;line-height:1.5;margin-top:14px;font-size:.9rem}.cat{background:linear-gradient(145deg,#ff4033,var(--dark));color:white;border:3px solid #111;border-radius:12px;padding:17px;min-height:140px;box-shadow:0 4px #111}.cat small{color:var(--yellow);font-weight:900;text-transform:uppercase}.cat h3{margin:8px 0;font-size:1.35rem}.cat p{margin:0;font-size:.95rem;line-height:1.4}.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.team{border:3px solid #111;border-radius:13px;overflow:hidden}.team-head{background:var(--blue);color:white;padding:11px;display:flex;align-items:center;justify-content:space-between;gap:8px}.team-head h3{margin:0}.pts{background:var(--yellow);color:#111;border:2px solid #111;border-radius:8px;padding:5px;font-weight:1000}.team-body{padding:12px}.answer{margin:10px 0}.answer label{font-size:.88rem}.answer label small{display:block;color:#555;font-weight:400;margin-top:3px}.answer input:disabled{background:#eee}.team-actions{display:flex;gap:8px;margin-top:12px}.team-actions button{flex:1}.status{font-size:.82rem;font-weight:900;margin-top:8px;min-height:18px}.timer{font-size:2rem;font-weight:1000;font-variant-numeric:tabular-nums}.warn{color:var(--red)}table{width:100%;border-collapse:collapse}th,td{padding:9px;border:2px solid #222;text-align:left}th{background:var(--blue);color:white}tr:nth-child(even){background:#f2f7fb}.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:20px;z-index:9999;visibility:visible;opacity:1}.modal{background:white;border:4px solid #111;border-radius:15px;padding:22px;max-width:560px;width:100%;max-height:90vh;overflow:auto}.modal .answer-box{margin:12px 0}.modal .answer-box input{font-size:1rem}.modal .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.modal .modal-actions button{flex:1}.modal-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.turn-label{font-size:.78rem;font-weight:1000;letter-spacing:.08em;color:var(--blue)}.modal-timer{display:flex;align-items:center;gap:10px;background:#fff0cf;border:3px solid #171717;border-radius:12px;padding:7px 12px}.modal-timer span{font-size:.72rem;font-weight:1000}.modal-timer strong{font-size:1.7rem;font-variant-numeric:tabular-nums}.modal-timer.warn{background:#ffe0e0;border-color:var(--red);color:var(--red);animation:timerPulse .65s infinite alternate}.suggestions-label{margin-top:12px;font-weight:900}.word-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.word-chip{display:inline-block;background:#fff;border:1px solid var(--blue);color:#075985;border-radius:999px;padding:4px 9px;font-size:.85rem;font-weight:800}.answer-feedback{display:none;margin-top:14px;border:3px solid #171717;border-radius:12px;padding:12px;font-weight:900;line-height:1.45}.answer-feedback.visible{display:block}.answer-feedback.correct{background:#dcfce7;border-color:#15803d;color:#14532d}.answer-feedback.incorrect{background:#fee2e2;border-color:#b91c1c;color:#991b1b}.answer-feedback.neutral{background:#e5f5ff;border-color:var(--blue);color:#075985}@keyframes timerPulse{from{transform:scale(1)}to{transform:scale(1.025)}}.hide{display:none!important}.modal-bg.hide{display:none!important}footer{text-align:center;color:#555;font-size:.85rem;padding:12px}@media(max-width:800px){.layout{grid-template-columns:1fr}.setup{grid-template-columns:1fr 1fr}}@media(max-width:540px){.teams,.setup{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="head"><div><div class="logo"><span>BASTA!</span></div><strong>FUTURE PREDICTIONS EDITION</strong></div><strong>THINK FAST · WRITE · STOP!</strong></div></header>
+<main>
+<section class="panel"><h2 class="title">Game Setup</h2><div class="setup"><div><label for="teamCount">Number of teams</label><select id="teamCount"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div><div><label for="seconds">Time per turn</label><select id="seconds"><option value="30">30 seconds</option><option value="60" selected>60 seconds</option><option value="90">90 seconds</option><option value="120">120 seconds</option></select></div><button class="red" id="newGame">Apply Setup</button><div id="teamNamesConfig" style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px"></div><button class="blue" id="beginGame" style="grid-column:1/-1">🚀 Start Game</button></div></section>
+<div class="layout"><section class="panel" style="text-align:center"><h2 class="title">1. Draw the Theme and Letter</h2><div class="cat"><small>Drawn Theme</small><h3 id="themeDisplay">What's next?</h3><p id="themeHint">Click “Start Game” to begin.</p></div><div class="row" style="margin-top:12px"><button class="red" id="themeSpin">🎲 Draw Theme & Letter</button></div><div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheel"></div><div class="center" id="center">?</div></div><div class="letter">Letter: <span id="letter">—</span></div><div class="letters-status" id="lettersStatus" aria-live="polite"></div><div class="row"><b id="round">Round 1</b><span>Time: <b id="timeSmall">60</b>s</span></div><div class="hint" style="text-align:left"><b>How to Play</b><br>1. A theme and a letter are drawn.<br>2. Each team writes a complete English sentence related to the theme. It must include a word that starts with the selected letter and use <b>WILL</b> or <b>BE GOING TO</b>.<br>3. Each team has its own timer. When time runs out, the turn automatically passes to the next team.</div></section>
+<section class="panel"><h2 class="title">This Round’s Card</h2><div class="hint"><b>Example</b><br><b>Theme:</b> Cars<br><b>Letter:</b> N<br><b>Answer:</b> “I'm going to travel in a Nissan.”<br><br>The answer cannot be a single word. It must be a meaningful sentence related to the theme, include the selected letter, and make a future prediction.</div><div class="hint"><b>Grammar reminder</b><br><b>WILL:</b> opinion or belief — <i>I think I will buy a Nissan.</i><br><b>BE GOING TO:</b> present evidence — <i>Look at those clouds! It is going to rain.</i><br><br><b>Validation criteria:</b> context, theme-related vocabulary beginning with the selected letter, and correct grammar.</div></section></div>
+<section class="panel"><div class="row" style="justify-content:space-between"><h2 class="title" style="margin:0">Team Answers</h2><div class="timer" id="bigTime">01:00</div></div><div class="teams" id="teams" style="margin-top:15px"></div></section>
+<section class="panel"><div class="row" style="justify-content:space-between"><h2 class="title" style="margin:0">🏆 Scoreboard</h2><button class="yellow" id="clearScores">Reset Scores</button></div><table><thead><tr><th>Team</th><th>Points</th><th>Status</th></tr></thead><tbody id="scores"></tbody></table><p><b>Scoring:</b> A correct answer earns 15 points when it includes a future structure, a word beginning with the selected letter, and vocabulary from the JSON list for the selected theme and letter. The teacher may review meaning and context.</p></section><footer>BASTA! Future Predictions Edition · Educational Game</footer></main>
+<div class="modal-bg hide" id="modal" aria-hidden="true" style="display:none"><div class="modal"><div class="modal-top"><span class="turn-label">CURRENT TURN</span><div class="modal-timer" id="modalTimerWrap"><span>TIME LEFT</span><strong id="modalTimer">01:00</strong></div></div><h2 id="modalTitle">BASTA!</h2><p id="modalText"></p><div id="roundModalContent"></div><div id="answerFeedback" class="answer-feedback" role="status" aria-live="polite"></div><div class="modal-actions"><button class="red" id="modalAction">Submit Answer</button></div></div></div>
+<script>
+const LETTERS='ABCDEFGHIJKLMNOPRSTWY'.split('');
+const themes=[
+{name:'Cars',hint:'Talk about cars, car brands, driving, or travelling by car.',example:"I'm going to travel in a Nissan."},
+{name:'Travel',hint:'Talk about trips, destinations, or transport.',example:'I think we will visit Norway.'},
+{name:'Food',hint:'Talk about meals, ingredients, or restaurants.',example:"I'm going to make noodles."},
+{name:'Technology',hint:'Talk about phones, robots, computers, or inventions.',example:'Robots will do more jobs.'},
+{name:'School',hint:'Talk about classes, teachers, exams, or school life.',example:"I'm going to use a new notebook."},
+{name:'Weather',hint:'Talk about rain, sunshine, storms, or temperature.',example:'Look at the clouds! It is going to rain.'},
+{name:'Jobs',hint:'Talk about professions, workplaces, or careers.',example:'I think I will become a nurse.'},
+{name:'Animals',hint:'Talk about pets, wild animals, or animal abilities.',example:'The dog is going to chase the rabbit.'},
+{name:'Sports',hint:'Talk about teams, players, or sporting events.',example:'Our team will win the match.'},
+{name:'Home',hint:'Talk about rooms, furniture, or things people do at home.',example:"I'm going to buy a new nightstand."},
+{name:'Clothes',hint:'Talk about outfits, shoes, or accessories.',example:'I will wear my new navy jacket.'},
+{name:'Entertainment',hint:'Talk about films, music, games, or celebrities.',example:'I think the next movie will be amazing.'},
+{name:'Environment',hint:'Talk about nature, pollution, recycling, or climate.',example:'We are going to plant native trees.'},
+{name:'Shopping',hint:'Talk about buying things, prices, or saving money.',example:'I will buy a new necklace.'},
+{name:'Future Life',hint:'Predict how people may live in the future.',example:'People will live in new cities.'}
+];
+const $=id=>document.getElementById(id);
+let teams=[],theme=null,letter='',round=1,remaining=60,timer=null,rotation=0,spinning=false,used=[],roundEnded=false,activeTeam=0,gameStarted=false,advanceTimeout=null,submissionLocked=false;
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function buildWheel(){
+  const wheel=$('wheel');wheel.innerHTML='';
+  const step=360/LETTERS.length,gap=Math.min(3,step*.16),stops=[];
+  LETTERS.forEach((l,i)=>{const start=i*step,end=(i+1)*step;stops.push(`var(--blue) ${start}deg ${Math.max(start,end-gap)}deg`,`#fff ${Math.max(start,end-gap)}deg ${end}deg`)});
+  wheel.style.background=`conic-gradient(${stops.join(',')})`;
+  LETTERS.forEach((l,i)=>{let a=i/LETTERS.length*Math.PI*2-Math.PI/2,d=document.createElement('div');d.className='tile';d.dataset.letter=l;d.textContent=l;d.style.left=(50+43*Math.cos(a))+'%';d.style.top=(50+43*Math.sin(a))+'%';d.style.transform=`translate(-50%,-50%) rotate(${a*180/Math.PI+90}deg)`;wheel.append(d)});
+  renderUsedLetters();
+}
+function renderUsedLetters(){
+  const root=$('lettersStatus');if(!root)return;
+  const available=LETTERS.filter(l=>!used.includes(l));
+  root.innerHTML='<div><b>Available letters ('+available.length+'):</b> '+(available.map(l=>'<span class="letter-chip">'+l+'</span>').join('')||'none')+'</div>'+
+    '<div><b>Used letters ('+used.length+'):</b> '+(used.map(l=>'<span class="letter-chip used-chip">'+l+'</span>').join('')||'none yet')+'</div>';
+  document.querySelectorAll('.tile').forEach(tile=>tile.classList.toggle('used',used.includes(tile.dataset.letter)));
+}
+function renderNameInputs(){const n=Number($('teamCount').value),holder=$('teamNamesConfig'),old=Array.from(holder.querySelectorAll('input')).map(x=>x.value);holder.innerHTML='';for(let i=0;i<n;i++){let wrap=document.createElement('div'),label=document.createElement('label'),input=document.createElement('input');label.textContent='Team '+(i+1);input.placeholder='e.g., The Winners';input.value=(teams[i]&&teams[i].name)||old[i]||('Team '+(i+1));input.maxLength=24;wrap.append(label,input);holder.append(wrap)}}
+function newTeam(i,name){return{name:name||'Team '+(i+1),score:0,answers:'',status:'Waiting for turn',played:false}}
+function applySetup(){stopClock();const n=Number($('teamCount').value),inputs=Array.from($('teamNamesConfig').querySelectorAll('input'));teams=Array.from({length:n},(_,i)=>newTeam(i,(inputs[i]?.value||'').trim()||'Team '+(i+1)));remaining=Number($('seconds').value);updateTime();renderTeams()}
+function renderTeams(){const root=$('teams');root.innerHTML='';teams.forEach((t,i)=>{const card=document.createElement('article');card.className='team';const head=document.createElement('div');head.className='team-head';const h=document.createElement('h3');h.textContent=(i+1)+'. '+t.name;const pts=document.createElement('span');pts.className='pts';pts.textContent=t.score+' pts';head.append(h,pts);card.append(head);const body=document.createElement('div');body.className='team-body';const status=document.createElement('div');status.className='status';status.textContent=t.status;body.append(status);if(t.answers){const saved=document.createElement('p');saved.textContent='Answer: '+t.answers;body.append(saved)}card.append(body);root.append(card)});renderScores()}
+function renderScores(){let b=$('scores');b.innerHTML='';[...teams].sort((a,b)=>b.score-a.score).forEach(t=>{let tr=document.createElement('tr');[t.name,t.score,t.status].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.append(td)});b.append(tr)})}
+function updateTime(){const formatted=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');$('timeSmall').textContent=remaining;$('bigTime').textContent=formatted;$('bigTime').classList.toggle('warn',remaining<=10);const modalTimer=$('modalTimer');if(modalTimer)modalTimer.textContent=formatted;const timerWrap=$('modalTimerWrap');if(timerWrap)timerWrap.classList.toggle('warn',remaining<=10)}
+function stopClock(){if(timer){clearInterval(timer);timer=null}}
+function showModal(title,msg){const modal=$('modal');$('modalTitle').textContent=title;$('modalText').textContent=msg;modal.classList.remove('hide');modal.style.display='grid';modal.setAttribute('aria-hidden','false')}
+function hideModal(){const modal=$('modal');modal.classList.add('hide');modal.style.display='none';modal.setAttribute('aria-hidden','true')}
+function drawThemeAndLetter(){
+  if(!gameStarted){alert('Set up the teams and click Start Game.');return}
+  if(spinning)return;
+  stopClock();
+  let options=LETTERS.filter(x=>!used.includes(x));
+  if(!options.length){showLettersExhausted();return}
+  theme=shuffle(themes)[0];
+
+  // Choose the letter first, then calculate the wheel rotation needed to
+  // bring that exact letter beneath the fixed pointer at the top.
+  letter=options[Math.floor(Math.random()*options.length)];
+  used.push(letter);renderUsedLetters();
+  const letterIndex=LETTERS.indexOf(letter);
+  const step=360/LETTERS.length;
+  const desiredRotation=((360-letterIndex*step)%360+360)%360;
+  const currentRotation=((rotation%360)+360)%360;
+  const alignmentDelta=(desiredRotation-currentRotation+360)%360;
+  rotation += 1440 + alignmentDelta; // four full turns, plus precise alignment
+
+  roundEnded=false;activeTeam=0;
+  $('themeDisplay').textContent=theme.name;
+  $('themeHint').textContent=theme.hint+' Example: '+theme.example;
+  $('themeSpin').disabled=true;
+  $('center').textContent='…';$('letter').textContent='…';
+  spinning=true;
+  $('wheel').style.transform=`rotate(${rotation}deg)`;
+  teams.forEach(t=>{t.answers='';t.played=false;t.status='Waiting for turn'});
+  setTimeout(()=>{
+    spinning=false;
+    $('center').textContent=letter;$('letter').textContent=letter;
+    teams[0].status='It’s this team’s turn';
+    teams.slice(1).forEach(t=>t.status='Waiting for turn');
+    renderTeams();openTurnModal(0)
+  },2100)
+}
+function startClock(){
+  stopClock();
+  timer=setInterval(()=>{
+    remaining=Math.max(0,remaining-1);updateTime();
+    if(remaining<=0){
+      stopClock();submissionLocked=true;
+      const t=teams[activeTeam];
+      if(t){t.played=true;t.status='Time expired';t.answers='';}
+      renderTeams();
+      showFeedback('incorrect','⏰ Time is up for '+(t?.name||'this team')+'. No points are awarded. The turn will pass to the next team.');
+      const btn=$('modalAction');btn.disabled=true;
+      if(advanceTimeout)clearTimeout(advanceTimeout);
+      advanceTimeout=setTimeout(()=>{advanceTimeout=null;advanceAfterCurrentTurn()},1700);
+    }
+  },1000)
+}
+function advanceAfterCurrentTurn(){
+  if(advanceTimeout){clearTimeout(advanceTimeout);advanceTimeout=null;}
+  if(roundEnded)return;
+  const next=activeTeam+1;
+  if(next<teams.length){
+    activeTeam=next;teams[next].status='It’s this team’s turn';renderTeams();openTurnModal(next);
+  }else{
+    stopClock();roundEnded=true;
+    teams.forEach(team=>{if(!team.played)team.status='No answer submitted'});
+    renderTeams();$('themeSpin').disabled=false;
+    showEndModal('🎉 Every team has played!','Round '+round+' is over. Check the scoreboard and click “Next Round” to continue.');
+  }
+}
+function showEndModal(title,msg){
+  const modal=$('modal');
+  $('modalTitle').textContent=title;$('modalText').textContent=msg;
+  $('roundModalContent').innerHTML='';
+  $('answerFeedback').className='answer-feedback';$('answerFeedback').textContent='';
+  modal.classList.remove('hide');modal.style.display='grid';modal.style.visibility='visible';modal.style.opacity='1';modal.setAttribute('aria-hidden','false');
+  const btn=$('modalAction');btn.classList.remove('hide');btn.disabled=false;btn.textContent='Next Round';
+  btn.onclick=()=>{hideModal();round++;$('round').textContent='Round '+round;submissionLocked=false;drawThemeAndLetter()};
+}
+function showLettersExhausted(){
+  stopClock();roundEnded=true;
+  const modal=$('modal');
+  $('modalTitle').textContent='All Letters Have Been Used!';
+  $('modalText').textContent='All available letters have been used. Start a new game to reset the letters.';
+  $('roundModalContent').innerHTML='';$('answerFeedback').className='answer-feedback';$('answerFeedback').textContent='';
+  modal.classList.remove('hide');modal.style.display='grid';modal.style.visibility='visible';modal.style.opacity='1';modal.setAttribute('aria-hidden','false');
+  const btn=$('modalAction');btn.classList.remove('hide');btn.disabled=false;btn.textContent='Restart Game';
+  btn.onclick=()=>{hideModal();gameStarted=false;$('beginGame').disabled=false;$('beginGame').textContent='🔄 New Game (reset letters)'};
+}
+function showFeedback(kind,message){const feedback=$('answerFeedback');feedback.className='answer-feedback visible '+kind;feedback.textContent=message}
+function openTurnModal(i){
+  if(roundEnded)return;
+  stopClock();remaining=Number($('seconds').value);updateTime();
+  activeTeam=i;submissionLocked=false;
+  const t=teams[i],modal=$('modal');
+  modal.classList.remove('hide');modal.style.display='grid';modal.style.visibility='visible';modal.style.opacity='1';modal.setAttribute('aria-hidden','false');
+  $('modalTitle').textContent='Turn: '+t.name;
+  $('modalText').textContent='Theme: '+theme.name+' · Letter: '+letter+'. Write a future prediction in English.';
+  const holder=$('roundModalContent');holder.innerHTML='';
+  const info=document.createElement('div');info.className='hint';
+  info.innerHTML='<b>Situation:</b> '+theme.hint+'<br><b>Example:</b> '+theme.example+'<br><br>Your sentence must be complete and related to the theme. It must include a word that starts with <b>'+letter+'</b> and use <b>WILL</b> or <b>BE GOING TO</b>.';
+  const wrap=document.createElement('div');wrap.className='answer-box';
+  const label=document.createElement('label');label.textContent='Write your sentence in English';
+  const input=document.createElement('input');input.id='modalAnswerInput';input.placeholder='Example: I’m going to travel in a Nissan.';input.autocomplete='off';input.value='';
+  label.append(input);wrap.append(label);holder.append(info,wrap);
+  $('answerFeedback').className='answer-feedback';$('answerFeedback').textContent='';
+  const btn=$('modalAction');btn.textContent='Submit Answer';btn.classList.remove('hide');btn.disabled=false;btn.onclick=()=>submitAnswer(input.value);
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitAnswer(input.value)}});
+  updateTime();startClock();setTimeout(()=>input.focus(),60)
+}
+// Vocabulary is loaded from the separate themes.json file to keep this HTML lightweight.
+let themeVocabulary = {};
+let vocabularyLoaded = false;
+
+async function loadThemeVocabulary(){
+  const startButton = $('beginGame');
+  startButton.disabled = true;
+  $('themeHint').textContent = 'Loading theme vocabulary…';
+  try {
+    const response = await fetch('./themes.json');
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      throw new Error('The JSON file must contain an object of themes.');
+    }
+    const requiredThemes = themes.map(item => item.name);
+    const missingThemes = requiredThemes.filter(name => !data[name] || typeof data[name] !== 'object');
+    if (missingThemes.length) {
+      throw new Error('Missing themes: ' + missingThemes.join(', '));
+    }
+    themeVocabulary = data;
+    vocabularyLoaded = true;
+    startButton.disabled = false;
+    $('themeHint').textContent = 'Vocabulary loaded. Set up the teams and click “Start Game”.';
+  } catch (error) {
+    console.error('Could not load themes.json:', error);
+    vocabularyLoaded = false;
+    startButton.disabled = true;
+    $('themeHint').textContent = 'Could not load themes.json. Keep it in the same folder as this HTML and open the game through a local web server or GitHub Pages.';
+  }
+}
+
+function getLetterSuggestions(themeName,selectedLetter){
+  const entries=themeVocabulary[themeName]?.[selectedLetter]||[];
+  return shuffle([...new Set(entries.filter(word=>typeof word==='string'&&word.trim()))]).slice(0,4);
+}
+function normalizeVocabularyText(text){
+  return String(text).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+}
+function containsVocabularyTerm(answer,term){
+  const normalizedAnswer=' '+normalizeVocabularyText(answer)+' ';
+  const normalizedTerm=normalizeVocabularyText(term);
+  if(!normalizedTerm)return false;
+  const variants=new Set([normalizedTerm,normalizedTerm+'s',normalizedTerm+'es']);
+  if(normalizedTerm.endsWith('y'))variants.add(normalizedTerm.slice(0,-1)+'ies');
+  return [...variants].some(variant=>normalizedAnswer.includes(' '+variant+' '));
+}
+
+function evaluateAnswer(value){
+  const answer=value.trim();
+  const lower=answer.toLowerCase();
+  const words=answer.match(/[A-Za-z]+(?:['’][A-Za-z]+)?/g)||[];
+  const hasFuture=/\bwill\s+(?:not\s+)?[a-z]+\b/.test(lower)||/\b(?:am|is|are|'m|’m|'s|’s|'re|’re)\s+going\s+to\s+[a-z]+\b/.test(lower);
+  const hasLetter=words.some(w=>w[0].toUpperCase()===letter);
+  const looksLikeSentence=words.length>=3&&/^[A-ZI]/i.test(answer);
+  const vocabForThemeAndLetter=themeVocabulary[theme?.name]?.[letter]||[];
+  const hasTheme=vocabForThemeAndLetter.some(term=>containsVocabularyTerm(answer,term));
+  const issues=[];
+  if(!looksLikeSentence)issues.push('write a complete sentence with a subject and a prediction');
+  if(!hasFuture)issues.push('use WILL + base verb or BE GOING TO + base verb');
+  if(!hasLetter)issues.push('include a word that starts with '+letter);
+  if(!hasTheme)issues.push('include a word or phrase from the '+theme.name+' vocabulary for letter '+letter);
+  return {answer,correct:issues.length===0,issues};
+}
+function submitAnswer(value){
+  if(roundEnded||submissionLocked)return;
+  const result=evaluateAnswer(value);
+  if(!result.answer){showFeedback('neutral','Write your sentence before submitting.');$('modalAnswerInput')?.focus();return}
+  submissionLocked=true;stopClock();const t=teams[activeTeam];t.answers=result.answer;
+  const btn=$('modalAction');btn.disabled=true;
+  if(result.correct){
+    t.played=true;t.status='Correct answer';t.score+=15;
+    showFeedback('correct','✅ CORRECT! Your sentence includes a prediction with WILL or BE GOING TO, the letter '+letter+' and vocabulary related to '+theme.name+'. You earned 15 points!');
+  }else{
+    t.played=true;t.status='Incorrect answer';
+    showFeedback('incorrect','❌ INCORRECT. Check: '+result.issues.join('; ')+'. No points were awarded for this answer.');
+  }
+  $('modalText').textContent=result.answer;
+  renderTeams();
+  advanceTimeout=setTimeout(()=>{advanceTimeout=null;advanceAfterCurrentTurn()},2300);
+}
+function beginGame(){if(!vocabularyLoaded){alert('The vocabulary file (themes.json) has not loaded. Make sure it is in the same folder and open the game through a local web server or GitHub Pages.');return}if(advanceTimeout){clearTimeout(advanceTimeout);advanceTimeout=null}submissionLocked=false;applySetup();gameStarted=true;round=1;used=[];renderUsedLetters();$('round').textContent='Round 1';$('beginGame').textContent='🚀 Start Game';drawThemeAndLetter()}
+function newGame(){stopClock();if(advanceTimeout){clearTimeout(advanceTimeout);advanceTimeout=null}submissionLocked=false;hideModal();gameStarted=false;theme=null;letter='';roundEnded=false;spinning=false;teams=Array.from({length:Number($('teamCount').value)},(_,i)=>newTeam(i));$('round').textContent='Round 1';$('letter').textContent='—';$('center').textContent='?';used=[];renderUsedLetters();$('themeDisplay').textContent="What's next?";$('themeHint').textContent='Set up the teams and click “Start Game”.';$('themeSpin').disabled=true;$('beginGame').disabled=!vocabularyLoaded;remaining=Number($('seconds').value);updateTime();renderNameInputs();renderTeams()}
+$('themeSpin').addEventListener('click',drawThemeAndLetter);$('newGame').addEventListener('click',()=>{renderNameInputs();applySetup();alert('Setup applied. Click “Start Game” to draw a theme and letter.')});$('beginGame').addEventListener('click',beginGame);$('teamCount').addEventListener('change',renderNameInputs);$('seconds').addEventListener('change',()=>{if(!timer){remaining=Number($('seconds').value);updateTime()}});$('clearScores').addEventListener('click',()=>{if(confirm('Reset all scores?')){teams.forEach(t=>t.score=0);renderTeams()}});buildWheel();newGame();loadThemeVocabulary();
+</script></body></html>

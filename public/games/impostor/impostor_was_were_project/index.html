@@ -1,0 +1,1903 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>The Impostor — Was &amp; Were Case File</title>
+  <style>
+    :root {
+      --dark: #7c352b;
+      --night: #0b1220;
+      --night-2: #121d30;
+      --panel: #f8f6ef;
+      --paper: #fffdf7;
+      --ink: #172237;
+      --muted: #667085;
+      --line: #d9ded7;
+      --lime: #d4f36a;
+      --lime-deep: #a8cf37;
+      --orange: #ff9b68;
+      --red: #b64038;
+      --green: #216e55;
+      --green-soft: #e0f2e8;
+      --blue: #244c78;
+      --shadow: 0 18px 55px #02071355
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 80% 0%, #1c2b43 0, transparent 38%), var(--night);
+      color: #f4f5f0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5
+    }
+
+    button,
+    input,
+    select {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      padding: 12px 16px;
+      font-weight: 800;
+      letter-spacing: .01em;
+      transition: background .18s, transform .18s, border-color .18s
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px)
+    }
+
+    button:disabled {
+      opacity: .4;
+      cursor: not-allowed
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    .site-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 24px 42px
+    }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 8px 0 22px;
+      border-bottom: 1px solid #334155
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 47px;
+      height: 47px;
+      border: 1px solid var(--lime);
+      color: var(--lime);
+      font-size: 1.3rem;
+      transform: rotate(-5deg);
+      font-weight: 900
+    }
+
+    .brand-name {
+      font-size: .78rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: #aab8c9;
+      font-weight: 800
+    }
+
+    .brand-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      letter-spacing: -.04em;
+      font-size: clamp(1.8rem, 4vw, 3.1rem);
+      line-height: 1;
+      color: #fffdf7;
+      margin-top: 3px
+    }
+
+    .brand-title em {
+      font-style: normal;
+      color: var(--lime)
+    }
+
+    .mast-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+      text-align: right
+    }
+
+    .case-number {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .74rem;
+      letter-spacing: .13em;
+      color: #bac5d2
+    }
+
+    .status-stamp {
+      padding: 6px 10px;
+      border: 1px solid #536176;
+      color: var(--lime);
+      font-size: .67rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 900;
+      transform: rotate(2deg)
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: end;
+      padding: 35px 0 24px
+    }
+
+    .eyebrow,
+    .section-kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .72rem;
+      font-weight: 800;
+      color: #9eacbd
+    }
+
+    .intro h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.3rem, 5vw, 4rem);
+      line-height: 1.02;
+      letter-spacing: -.045em;
+      margin: 10px 0 12px;
+      color: #fffdf7;
+      font-weight: 700;
+      max-width: 750px
+    }
+
+    .intro h1 span {
+      color: var(--lime);
+      font-style: italic
+    }
+
+    .intro p {
+      max-width: 670px;
+      color: #b4bfce;
+      margin: 0;
+      font-size: 1.02rem
+    }
+
+    .intro-mark {
+      width: 130px;
+      height: 130px;
+      border: 1px solid #3c4a5f;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      margin-right: 18px
+    }
+
+    .intro-mark:before,
+    .intro-mark:after {
+      content: "";
+      position: absolute;
+      border: 1px solid #3c4a5f;
+      border-radius: 50%
+    }
+
+    .intro-mark:before {
+      inset: 12px
+    }
+
+    .intro-mark:after {
+      inset: 25px;
+      border-color: #566a7f
+    }
+
+    .intro-mark span {
+      font-size: 2.7rem;
+      z-index: 1;
+      filter: grayscale(1)
+    }
+
+    .panel {
+      background: var(--panel);
+      color: var(--ink);
+      border: 1px solid #e5e3db;
+      border-radius: 10px;
+      padding: clamp(18px, 3vw, 30px);
+      margin: 0 0 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden
+    }
+
+    .panel:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: var(--lime-deep)
+    }
+
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 20px
+    }
+
+    .section-kicker {
+      color: #727d8d;
+      margin-bottom: 8px
+    }
+
+    .title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -.035em;
+      margin: 0;
+      line-height: 1.1;
+      color: var(--ink);
+      text-transform: none
+    }
+
+    .muted {
+      color: var(--muted);
+      margin: 9px 0 0;
+      max-width: 680px
+    }
+
+    .folio {
+      flex: none;
+      color: #7b8794;
+      border: 1px solid #cfd5d0;
+      padding: 7px 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .69rem;
+      letter-spacing: .1em;
+      font-weight: 800
+    }
+
+    .setup-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(240px, .8fr);
+      gap: 24px;
+      align-items: start
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 15px;
+      align-items: end
+    }
+
+    .field label {
+      display: block;
+      font-weight: 850;
+      font-size: .85rem;
+      margin-bottom: 7px;
+      color: #253248
+    }
+
+    .field input,
+    .field select,
+    .vote-select {
+      width: 100%;
+      border: 1px solid #c8d0d7;
+      border-radius: 5px;
+      padding: 12px;
+      background: #fffdf8;
+      color: var(--ink);
+      outline: none;
+      min-height: 46px
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .vote-select:focus {
+      border-color: #6f8b38;
+      box-shadow: 0 0 0 3px #d4f36a55
+    }
+
+    .player-inputs {
+      grid-column: 1/-1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px
+    }
+
+    .player-inputs .field {
+      min-width: 0
+    }
+
+    .field input::placeholder {
+      color: #a0a8b4
+    }
+
+    .setup-actions {
+      grid-column: 1/-1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 2px
+    }
+
+    .load-status {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .72rem;
+      color: #6c788a
+    }
+
+    .primary {
+      background: var(--ink);
+      color: #fffdf7
+    }
+
+    .primary:hover:not(:disabled) {
+      background: #2e405d
+    }
+
+    .secondary {
+      background: var(--lime);
+      color: #172237
+    }
+
+    .secondary:hover:not(:disabled) {
+      background: #c5eb50
+    }
+
+    .tertiary {
+      background: transparent;
+      color: var(--ink);
+      border-color: #bdc6cb
+    }
+
+    .tertiary:hover:not(:disabled) {
+      background: #e9ede5
+    }
+
+    .warn-btn {
+      background: #f9d1c0;
+      color: #652b24
+    }
+
+    .briefing {
+      background: #e9ede5;
+      border: 1px solid #d2d9ce;
+      border-radius: 7px;
+      padding: 18px;
+      position: relative
+    }
+
+    .briefing:before {
+      content: "FIELD NOTES";
+      position: absolute;
+      top: -9px;
+      right: 13px;
+      background: var(--panel);
+      padding: 2px 8px;
+      font: 800 .62rem ui-monospace, monospace;
+      letter-spacing: .15em;
+      color: #667565
+    }
+
+    .briefing h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      margin: 2px 0 12px
+    }
+
+    .briefing ol {
+      margin: 0;
+      padding-left: 20px;
+      color: #4d5c60;
+      font-size: .9rem
+    }
+
+    .briefing li {
+      margin: 0 0 9px;
+      padding-left: 3px
+    }
+
+    .briefing li:last-child {
+      margin-bottom: 0
+    }
+
+    .grammar-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8f6ef;
+      border: 1px solid #c7d0c5;
+      padding: 7px 10px;
+      margin: 0 5px 7px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .76rem;
+      font-weight: 800
+    }
+
+    .grammar-chip b {
+      color: #42621e
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid #b5c18d;
+      border-radius: 4px;
+      padding: 7px 10px;
+      background: #eef3da;
+      color: #3b511c;
+      font-size: .7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .1em
+    }
+
+    .badge:before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--lime-deep);
+      border-radius: 50%
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .row.between {
+      justify-content: space-between
+    }
+
+    .row.center {
+      justify-content: center
+    }
+
+    .step-line {
+      height: 4px;
+      background: #dfe4dc;
+      overflow: hidden;
+      margin: 12px 0 22px
+    }
+
+    .step-line span {
+      display: block;
+      height: 100%;
+      background: var(--lime-deep);
+      transition: width .2s
+    }
+
+    .main-message {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #344157
+    }
+
+    .role-card {
+      border: 1px solid #d6ddd2;
+      border-radius: 7px;
+      padding: clamp(22px, 4vw, 38px);
+      text-align: center;
+      max-width: 670px;
+      margin: 22px auto 0;
+      background: #e8ede4;
+      position: relative
+    }
+
+    .role-card:after {
+      content: "CONFIDENTIAL";
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      font: 800 .62rem ui-monospace, monospace;
+      letter-spacing: .12em;
+      color: #6e7d6d
+    }
+
+    .role-card.normal {
+      background: #edf4d9;
+      border-color: #c2d194
+    }
+
+    .role-card.impostor {
+      background: #2b3240;
+      border-color: #6e788d;
+      color: #fff
+    }
+
+    .role-card.impostor:after {
+      color: #f7a17b
+    }
+
+    .role-icon {
+      font-size: 2.8rem;
+      line-height: 1.2;
+      margin: 10px 0
+    }
+
+    .role-card h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      margin: 9px 0;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      line-height: 1.1
+    }
+
+    .role-card .main-message {
+      max-width: 500px;
+      margin: 8px auto;
+      color: inherit;
+      opacity: .86
+    }
+
+    .role-word {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 7vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+      margin: 17px 0 12px;
+      color: #26391a;
+      overflow-wrap: anywhere
+    }
+
+    .role-card.impostor .role-word {
+      color: var(--orange)
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 22px
+    }
+
+    .role-card+.action-row {
+      justify-content: center
+    }
+
+    .instructions {
+      background: #f0eee5;
+      border-left: 3px solid var(--lime-deep);
+      padding: 13px 16px;
+      line-height: 1.6;
+      margin: 14px 0;
+      color: #4c596a
+    }
+
+    .grammar-card {
+      background: #fffdf8;
+      border: 1px solid #d8ddd3;
+      border-radius: 6px;
+      padding: 17px 18px;
+      line-height: 1.65;
+      color: #455267;
+      margin-top: 14px
+    }
+
+    .grammar-card strong {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-size: .72rem;
+      color: #527021
+    }
+
+    .grammar-card b {
+      color: #26391a
+    }
+
+    .player-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 18px
+    }
+
+    .player-pill {
+      padding: 13px 14px;
+      border: 1px solid #d0d7cf;
+      border-radius: 5px;
+      background: #fffdf8;
+      font-weight: 800;
+      color: #26344b;
+      display: flex;
+      align-items: center
+    }
+
+    .player-pill .num {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 3px;
+      background: var(--ink);
+      color: var(--lime);
+      margin-right: 10px;
+      font: 800 .76rem ui-monospace, monospace
+    }
+
+    .vote-box {
+      max-width: 630px;
+      margin: 14px auto 0;
+      padding: clamp(18px, 4vw, 32px);
+      background: #ecefe7;
+      border: 1px solid #d1d8ce;
+      border-radius: 7px
+    }
+
+    .vote-box h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.8rem;
+      letter-spacing: -.03em;
+      margin: 0
+    }
+
+    .vote-select {
+      margin: 12px 0;
+      color: var(--ink)
+    }
+
+    .feedback {
+      padding: 19px;
+      border: 1px solid #cfd7cd;
+      border-left: 5px solid #879b5a;
+      border-radius: 5px;
+      line-height: 1.65;
+      font-weight: 650;
+      margin: 16px 0;
+      background: #f5f3ea;
+      color: #253248
+    }
+
+    .feedback.good {
+      background: var(--green-soft);
+      border-color: #aed2bc;
+      color: #215641
+    }
+
+    .feedback.bad {
+      background: #fae6df;
+      border-color: #e9b09b;
+      color: #7c352b
+    }
+
+    .feedback.neutral {
+      background: #edf0f5;
+      border-color: #b8c5d7;
+      color: #34445b
+    }
+
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: .93rem
+    }
+
+    .score-table th,
+    .score-table td {
+      padding: 12px 13px;
+      border-bottom: 1px solid #d9ded7;
+      text-align: left
+    }
+
+    .score-table th {
+      background: #27364a;
+      color: #f7f6ef;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      font: 800 .7rem ui-monospace, monospace
+    }
+
+    .score-table tr:nth-child(even) td {
+      background: #f0eee7
+    }
+
+    .score-table tr:last-child td {
+      border-bottom: 0
+    }
+
+    .score-small {
+      font-size: .78rem;
+      color: #778193
+    }
+
+    .subheading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      margin: 23px 0 8px
+    }
+
+    .footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      color: #7f8da1;
+      font-size: .75rem;
+      padding: 10px 24px 30px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-top: 1px solid #253248
+    }
+
+    .footer strong {
+      color: var(--lime);
+      letter-spacing: .1em;
+      text-transform: uppercase
+    }
+
+    .number {
+      font-variant-numeric: tabular-nums
+    }
+
+    .role-links-list {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0
+    }
+
+    .role-link-row {
+      display: grid;
+      grid-template-columns: minmax(120px, .6fr) minmax(0, 1.6fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      background: #fffdf8;
+      border: 1px solid #d5dcd2;
+      border-radius: 6px
+    }
+
+    .role-link-name {
+      font-weight: 850;
+      color: #253248;
+      overflow-wrap: anywhere
+    }
+
+    .role-link-row input {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid #c8d0d7;
+      border-radius: 4px;
+      padding: 10px;
+      background: #f6f5ef;
+      color: #344157;
+      font-size: .78rem
+    }
+
+    .role-link-row button {
+      padding: 10px 12px
+    }
+
+    .online-vote-rows {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0
+    }
+
+    .online-vote-card {
+      background: #fffdf8;
+      border: 1px solid #d5dcd2;
+      border-radius: 6px;
+      padding: 14px;
+      min-width: 0
+    }
+
+    .online-vote-card label {
+      display: block;
+      font-weight: 850;
+      font-size: .88rem;
+      color: #253248
+    }
+
+    .online-vote-card .vote-select {
+      margin-bottom: 0
+    }
+
+    .participant-shell {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 24px;
+      min-height: 100vh;
+      color: #f4f5f0
+    }
+
+    .participant-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 8px 0 22px;
+      border-bottom: 1px solid #334155
+    }
+
+    .participant-main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 36px 0
+    }
+
+    .participant-title {
+      font: 700 clamp(2.5rem, 7vw, 4.5rem)/1 Georgia, "Times New Roman", serif;
+      letter-spacing: -.045em;
+      margin: 12px 0;
+      color: #fffdf7
+    }
+
+    .participant-title em {
+      color: var(--lime);
+      font-style: italic
+    }
+
+    .participant-intro {
+      color: #bac5d2
+    }
+
+    .participant-role-card {
+      margin: 24px 0 0;
+      text-align: center;
+      background: #f8f6ef;
+      color: #172237;
+      border: 1px solid #d6ddd2;
+      border-radius: 9px;
+      padding: clamp(24px, 6vw, 44px);
+      box-shadow: var(--shadow)
+    }
+
+    .participant-role-card.normal {
+      background: #edf4d9;
+      border-color: #c2d194
+    }
+
+    .participant-role-card.impostor {
+      background: #2b3240;
+      border-color: #6e788d;
+      color: #fff
+    }
+
+    .participant-role-card h2 {
+      font: 700 clamp(1.7rem, 5vw, 2.7rem)/1.1 Georgia, "Times New Roman", serif;
+      margin: 12px 0
+    }
+
+    .participant-role-card p {
+      line-height: 1.6
+    }
+
+    .participant-role-word {
+      font: 700 clamp(2.6rem, 9vw, 4.8rem)/1 Georgia, "Times New Roman", serif;
+      color: #26391a;
+      overflow-wrap: anywhere;
+      text-transform: uppercase;
+      margin: 22px 0
+    }
+
+    .participant-role-card.impostor .participant-role-word {
+      color: var(--orange)
+    }
+
+    .participant-badge {
+      display: inline-flex;
+      background: #e5eadf;
+      border: 1px solid #bbc7b1;
+      color: #3b511c;
+      padding: 7px 10px;
+      font-size: .73rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      border-radius: 4px
+    }
+
+    .participant-grammar {
+      margin-top: 28px;
+      background: #121d30;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 20px
+    }
+
+    .participant-grammar h2 {
+      margin: 5px 0 8px;
+      font: 700 1.8rem Georgia, "Times New Roman", serif
+    }
+
+    .participant-grammar p {
+      color: #bac5d2
+    }
+
+    .grammar-example {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 3px 12px;
+      padding: 12px 0;
+      border-top: 1px solid #334155
+    }
+
+    .grammar-example b {
+      grid-row: span 2;
+      color: var(--lime)
+    }
+
+    .grammar-example span {
+      color: #bac5d2;
+      font-size: .85rem
+    }
+
+    .grammar-example i {
+      color: #fffdf7
+    }
+
+    .participant-footnote {
+      font-size: .8rem;
+      color: #8f9eb1;
+      text-align: center;
+      margin-top: 22px
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    @media(max-width:820px) {
+      .online-vote-rows {
+        grid-template-columns: 1fr
+      }
+
+      .role-link-row {
+        grid-template-columns: 1fr
+      }
+
+      .role-link-row button {
+        width: 100%
+      }
+
+      .participant-shell {
+        padding: 16px
+      }
+
+      .participant-header {
+        align-items: flex-start
+      }
+
+      .participant-header .status-stamp {
+        max-width: 130px;
+        text-align: center
+      }
+    }
+
+    @media(max-width:820px) {
+      .setup-layout {
+        grid-template-columns: 1fr
+      }
+
+      .briefing {
+        order: -1
+      }
+
+      .intro-mark {
+        width: 100px;
+        height: 100px;
+        margin-right: 0
+      }
+
+      .intro-mark span {
+        font-size: 2.1rem
+      }
+    }
+
+    @media(max-width:600px) {
+      .site-shell {
+        padding: 16px 12px 30px
+      }
+
+      .masthead {
+        align-items: flex-start
+      }
+
+      .mast-meta {
+        max-width: 120px
+      }
+
+      .status-stamp {
+        font-size: .56rem
+      }
+
+      .intro {
+        grid-template-columns: 1fr;
+        padding: 28px 0 20px
+      }
+
+      .intro-mark {
+        display: none
+      }
+
+      .panel {
+        padding: 19px 15px
+      }
+
+      .panel-heading {
+        flex-direction: column
+      }
+
+      .folio {
+        align-self: flex-start
+      }
+
+      .setup-grid {
+        grid-template-columns: 1fr
+      }
+
+      .player-inputs {
+        grid-template-columns: 1fr
+      }
+
+      .setup-actions {
+        grid-column: auto;
+        align-items: stretch;
+        flex-direction: column
+      }
+
+      .setup-actions button {
+        width: 100%
+      }
+
+      .action-row {
+        justify-content: stretch
+      }
+
+      .action-row button {
+        flex: 1
+      }
+
+      .score-table th,
+      .score-table td {
+        padding: 9px 7px;
+        font-size: .82rem
+      }
+
+      .footer {
+        padding: 12px
+      }
+    }
+
+    .phase-timer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 17px 18px;
+      margin: 16px 0;
+      background: #18263a;
+      border: 1px solid #35455a;
+      border-radius: 7px;
+      color: #f8f6ef
+    }
+
+    .phase-timer-copy .section-kicker {
+      color: #aebbc9;
+      margin-bottom: 3px
+    }
+
+    .phase-timer strong {
+      display: block;
+      color: var(--lime);
+      font: 800 clamp(1.8rem, 4vw, 2.5rem)/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.04em
+    }
+
+    .phase-timer p {
+      margin: 7px 0 0;
+      color: #b7c2d0;
+      font-size: .8rem
+    }
+
+    .phase-timer-actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap
+    }
+
+    .phase-timer.warning {
+      background: #3b2026;
+      border-color: #b64038
+    }
+
+    .phase-timer.warning strong {
+      color: #ff9b8c
+    }
+
+    .player-pill.eliminated {
+      opacity: .58;
+      background: #eeeae0;
+      text-decoration: line-through
+    }
+
+    .player-pill .state-tag {
+      margin-left: auto;
+      padding: 3px 6px;
+      font: 800 .62rem ui-monospace, monospace;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: #7c352b;
+      text-decoration: none
+    }
+
+    .online-vote-card.is-eliminated {
+      opacity: .55
+    }
+
+    .vote-select:disabled {
+      background: #e7e8e3;
+      color: #727b83
+    }
+  </style>
+</head>
+
+<body>
+  <div class="site-shell">
+    <header class="masthead">
+      <div class="brand-lockup">
+        <div class="brand-mark">?</div>
+        <div>
+          <div class="brand-name">Language Lab / Social Deduction</div>
+          <div class="brand-title">THE <em>IMPOSTOR</em></div>
+        </div>
+      </div>
+      <div class="mast-meta">
+        <div class="case-number">CASE FILE No. 02 · GRAMMAR UNIT</div>
+        <div class="status-stamp">Was & Were Edition</div>
+      </div>
+    </header>
+    <section class="intro">
+      <div>
+        <div class="eyebrow">A speaking game for curious minds</div>
+        <h1>One word. One secret.<br><span>Someone is bluffing.</span></h1>
+        <p>Use the past tense to leave clues, listen for suspicious answers, and find the player who never received the
+          secret word.</p>
+      </div>
+      <div class="intro-mark" aria-hidden="true"><span>🕵🏻</span></div>
+    </section>
+    <main>
+      <section class="panel" id="setupPanel">
+        <div class="panel-heading">
+          <div>
+            <div class="section-kicker">01 / Prepare the room</div>
+            <h2 class="title">Build your investigation team</h2>
+            <p class="muted">Choose your players and create a separate role link for each person. Send each link
+              privately during your video call.</p>
+          </div>
+          <div class="folio">INTAKE · FORM A</div>
+        </div>
+        <div class="setup-layout">
+          <div>
+            <div class="setup-grid">
+              <div class="field"><label for="playerCount">Number of players</label><select id="playerCount">
+                  <option value="3">3 players</option>
+                  <option value="4">4 players</option>
+                  <option value="5">5 players</option>
+                  <option value="6" selected>6 players</option>
+                  <option value="7">7 players</option>
+                  <option value="8">8 players</option>
+                  <option value="9">9 players</option>
+                  <option value="10">10 players</option>
+                  <option value="11">11 players</option>
+                  <option value="12">12 players</option>
+                </select></div>
+              <div class="field"><label for="phaseSeconds">Timer per phase</label><select id="phaseSeconds">
+                  <option value="30">30 seconds</option>
+                  <option value="45">45 seconds</option>
+                  <option value="60" selected>60 seconds</option>
+                  <option value="90">90 seconds</option>
+                  <option value="120">120 seconds</option>
+                  <option value="180">180 seconds</option>
+                  <option value="240">240 seconds</option>
+                  <option value="300">300 seconds</option>
+                </select></div>
+              <div class="field" style="grid-column:1/-1"><label>Team roster</label>
+                <p class="score-small" style="margin:0 0 10px">Enter each player's name below.</p>
+              </div>
+              <div id="playerInputs" class="player-inputs"></div>
+              <div class="setup-actions"><button class="primary" id="startBtn">Create round & generate role links
+                  →</button><span class="load-status" id="loadStatus" role="status">Loading prompts…</span></div>
+            </div>
+          </div>
+          <aside class="briefing">
+            <h3>How the case works</h3>
+            <ol>
+              <li>Every player secretly checks their role. Most receive the same word; one impostor sees only its
+                category.</li>
+              <li>Take turns giving one complete sentence using <b>was</b> or <b>were</b>. Hint at the word, but never
+                say it.</li>
+              <li>Listen for clues that feel vague, suspicious, or out of place.</li>
+              <li>Send your vote privately to the host. Can the group identify the impostor before they escape?</li>
+            </ol>
+            <div style="margin-top:16px"><span class="grammar-chip"><b>WAS</b> I / he / she / it</span><span
+                class="grammar-chip"><b>WERE</b> you / we / they</span></div>
+          </aside>
+        </div>
+      </section>
+      <section class="panel hidden" id="shareLinksPanel">
+        <div class="panel-heading">
+          <div>
+            <div class="section-kicker">02 / Distribute identities</div>
+            <h2 class="title">Private player links</h2>
+            <p class="muted">Send each person only their own link through private chat. Each link opens a role page on
+              their own device.</p>
+          </div><span class="badge">Host only</span>
+        </div>
+        <div class="feedback neutral"><b>Host reminder:</b> this panel contains the secret word and the impostor's
+          identity. Do not share your screen while this panel is visible. Send each link individually.</div>
+        <div id="hostSecret" class="feedback good"></div>
+        <div id="roleLinksList" class="role-links-list"></div>
+        <div class="action-row"><button class="tertiary" id="backToSetupBtn">Edit players</button><button
+            class="secondary" id="copyAllLinksBtn">Copy all links</button><button class="primary"
+            id="beginOnlineDiscussionBtn">Start discussion →</button></div>
+        <p class="score-small">Links are generated in the browser and contain encoded role information. Anyone who
+          receives a link can open it; avoid posting links publicly.</p>
+      </section>
+      <section class="panel hidden" id="revealPanel">
+        <div class="panel-heading">
+          <div>
+            <div class="section-kicker">02 / Identity check</div>
+            <h2 class="title">Private role reveal</h2>
+            <p class="muted">Only the named player should look at the screen.</p>
+          </div><span class="badge" id="revealProgress">Player 1 of 6</span>
+        </div>
+        <div class="step-line"><span id="revealProgressBar" style="width:0%"></span></div>
+        <p class="main-message" id="revealPrompt">Pass the device to the player shown below.</p>
+        <div class="role-card" id="roleCard">
+          <div class="role-icon" id="roleIcon">🔒</div>
+          <h2 id="roleTitle">Ready?</h2>
+          <p class="main-message" id="roleInstructions">Make sure nobody else is looking at the screen.</p>
+          <div id="roleDetails"></div>
+        </div>
+        <div class="action-row"><button class="primary" id="revealBtn">Reveal my role</button><button
+            class="secondary hidden" id="nextRevealBtn">Hide role & pass device</button></div>
+      </section>
+      <section class="panel hidden" id="discussionPanel">
+        <div class="panel-heading">
+          <div>
+            <div class="section-kicker">03 / Collect statements</div>
+            <h2 class="title">Clues & statements</h2>
+            <p class="muted">Every player must make one sentence. The impostor must improvise.</p>
+          </div><span class="badge" id="categoryBadge">Category</span>
+        </div>
+        <div class="instructions"><b>Your mission</b><br>Only active players take part. Each player says one complete
+          English sentence using <b>was</b> or <b>were</b>. Give a clue about the secret word without saying it
+          directly. When a player is voted out, they stop voting and giving clues.</div>
+        <div class="phase-timer" id="discussionTimerCard">
+          <div class="phase-timer-copy">
+            <div class="section-kicker">Time left for clues</div><strong id="discussionTimer">01:00</strong>
+            <p id="discussionTimerNote">The timer starts when discussion begins.</p>
+          </div>
+          <div class="phase-timer-actions"><button class="tertiary" id="pauseDiscussionTimerBtn">Pause
+              timer</button><button class="primary" id="goVoteBtn">End discussion & vote →</button></div>
+        </div>
+        <div class="grammar-card"><strong>Grammar reference / past simple of be</strong><br><b>WAS</b> — I, he, she, it,
+          or a singular noun.<br>Example: “The room <b>was</b> very noisy.”<br><b>WERE</b> — you, we, they, or a plural
+          noun.<br>Example: “The students <b>were</b> excited.”<br><span class="score-small">Check subject–verb
+            agreement before you speak.</span></div>
+        <div class="player-list" id="discussionPlayers"></div>
+      </section>
+      <section class="panel hidden" id="votePanel">
+        <div class="panel-heading">
+          <div>
+            <div class="section-kicker">04 / Make a judgment</div>
+            <h2 class="title">Record the votes</h2>
+            <p class="muted">Ask each participant to send their vote to you privately in the call chat or direct
+              message. Record the votes below.</p>
+          </div><span class="badge" id="voteProgress">All players</span>
+        </div>
+        <div class="instructions"><b>Host view:</b> active players send their suspect to you privately. Record one vote
+          from each active player below; eliminated players do not vote, and nobody can vote for themselves. If the vote
+          is tied, no one is eliminated and you can vote again.</div>
+        <div class="phase-timer" id="voteTimerCard">
+          <div class="phase-timer-copy">
+            <div class="section-kicker">Time left to vote</div><strong id="voteTimer">01:00</strong>
+            <p id="voteTimerNote">All active players must vote before time runs out.</p>
+          </div>
+          <div class="phase-timer-actions"><button class="tertiary" id="pauseVoteTimerBtn">Pause timer</button></div>
+        </div>
+        <div class="step-line"><span id="voteProgressBar" style="width:100%"></span></div>
+        <div id="onlineVoteRows" class="online-vote-rows"></div>
+        <div class="action-row"><button class="primary" id="submitOnlineVotesBtn">Lock votes & reveal results →</button>
+        </div>
+      </section>
+      <section class="panel hidden" id="resultPanel">
+        <div class="panel-heading">
+          <div>
+            <div class="section-kicker">05 / Close the case</div>
+            <h2 class="title">Case report</h2>
+            <p class="muted">The votes are in. See who was bluffing and update the leaderboard.</p>
+          </div><span class="badge" id="resultRound">Round 1</span>
+        </div>
+        <div id="resultMessage" class="feedback neutral"></div>
+        <div id="voteResults"></div>
+        <h3 class="subheading">Investigation leaderboard</h3>
+        <table class="score-table">
+          <thead>
+            <tr>
+              <th>Player</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody id="scoreRows"></tbody>
+        </table>
+        <div class="action-row"><button class="primary hidden" id="continueActionBtn">Continue investigation
+            →</button><button class="secondary hidden" id="nextRoundBtn">Open next case →</button><button
+            class="tertiary" id="editPlayersBtn">Edit player roster</button></div>
+      </section>
+    </main>
+  </div>
+  <footer class="footer"><span><strong>The Impostor</strong> / Was & Were Edition</span><span>Observe closely. Speak in
+      the past. Trust no one.</span></footer>
+  <section id="participantView" class="participant-shell hidden" aria-live="polite">
+    <header class="participant-header">
+      <div class="brand-lockup">
+        <div class="brand-mark">?</div>
+        <div>
+          <div class="brand-name">Language Lab / Private Role</div>
+          <div class="brand-title">THE <em>IMPOSTOR</em></div>
+        </div>
+      </div><span class="status-stamp" id="participantRound">ROUND</span>
+    </header>
+    <div class="participant-main">
+      <div class="eyebrow">Your role is confidential</div>
+      <h1 class="participant-title">Your <em>secret identity</em></h1>
+      <p class="participant-intro" id="participantNameLine">This link belongs to one player. Do not share it.</p>
+      <div class="participant-role-card" id="participantRoleCard">
+        <div class="role-icon" id="participantRoleIcon">🔒</div>
+        <h2 id="participantRoleTitle">Ready to reveal your role?</h2>
+        <p id="participantRoleInstructions">Make sure you are the only person looking at your screen, then reveal your
+          role.</p>
+        <div id="participantRoleDetails"></div>
+      </div>
+      <div class="action-row center"><button class="secondary" id="participantRevealBtn">Reveal my role</button><button
+          class="tertiary hidden" id="participantHideBtn">Hide my role</button></div>
+      <div class="participant-grammar">
+        <div class="section-kicker">Your speaking challenge</div>
+        <h2>Use <b>was</b> or <b>were</b></h2>
+        <p>When the host calls your name, say one complete sentence that gives a clue. Do not say the secret word
+          directly.</p>
+        <div class="grammar-example"><b>WAS</b><span>I / he / she / it / a singular noun</span><i>“The place was very
+            quiet.”</i></div>
+        <div class="grammar-example"><b>WERE</b><span>you / we / they / plural nouns</span><i>“The people were
+            excited.”</i></div>
+      </div>
+      <p class="participant-footnote">Stay in the video call after checking your role. Wait for the host to begin the
+        clue round.</p>
+    </div>
+  </section>
+  <script>
+
+    'use strict';
+    const $ = id => document.getElementById(id);
+    let prompts = [];
+    let roster = [];
+    let players = [];
+    let secretPrompt = null;
+    let impostorIndex = -1;
+    let revealIndex = 0;
+    let revealed = false;
+    let voterIndex = 0;
+    let roundNumber = 1;
+    let usedWords = [];
+    let lastResults = null;
+    let eliminationRound = 1;
+    let gameFinished = false;
+    let phaseTimer = null;
+    let phaseTimeRemaining = 60;
+    let timerMode = '';
+    let timerPaused = false;
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+    }
+    function showPanel(id) {
+      ['setupPanel', 'shareLinksPanel', 'revealPanel', 'discussionPanel', 'votePanel', 'resultPanel'].forEach(panelId => $(panelId).classList.toggle('hidden', panelId !== id));
+    }
+    function renderPlayerInputs() {
+      const count = Number($('playerCount').value);
+      const prior = Array.from($('playerInputs').querySelectorAll('input')).map(input => input.value);
+      $('playerInputs').innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const wrapper = document.createElement('div'); wrapper.className = 'field';
+        const label = document.createElement('label'); label.htmlFor = `playerName${i}`; label.textContent = `Player ${i + 1} name`;
+        const input = document.createElement('input'); input.id = `playerName${i}`; input.maxLength = 22; input.placeholder = `Player ${i + 1}`;
+        input.value = (roster[i] && roster[i].name) || prior[i] || `Player ${i + 1}`;
+        wrapper.append(label, input); $('playerInputs').append(wrapper);
+      }
+    }
+    function currentNamesFromInputs() {
+      return Array.from($('playerInputs').querySelectorAll('input')).map((input, i) => input.value.trim() || `Player ${i + 1}`);
+    }
+    async function loadPrompts() {
+      $('startBtn').disabled = true;
+      try {
+        const response = await fetch('./prompts.json');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        if (!Array.isArray(data.prompts) || data.prompts.length < 3) throw new Error('prompts.json must contain a prompts array.');
+        prompts = data.prompts.filter(p => p && typeof p.word === 'string' && typeof p.category === 'string');
+        if (prompts.length < 3) throw new Error('Not enough valid prompts in prompts.json.');
+        $('loadStatus').textContent = `${prompts.length} prompts loaded.`;
+        $('loadStatus').style.color = 'var(--green)';
+        $('startBtn').disabled = false;
+      } catch (error) {
+        console.error('Could not load prompts.json:', error);
+        $('loadStatus').textContent = 'Could not load prompts.json. Run with Live Server or another local web server.';
+        $('loadStatus').style.color = 'var(--dark)';
+        $('startBtn').disabled = true;
+      }
+    }
+    function choosePrompt() {
+      let available = prompts.filter(prompt => !usedWords.includes(prompt.word));
+      if (!available.length) { usedWords = []; available = [...prompts]; }
+      const chosen = available[Math.floor(Math.random() * available.length)];
+      usedWords.push(chosen.word);
+      return chosen;
+    }
+    function startRound() {
+      stopPhaseTimer();
+      if (prompts.length === 0) return;
+      const names = currentNamesFromInputs();
+      if (names.length < 3) { alert('You need at least 3 players.'); return; }
+      const oldScores = new Map(roster.map(person => [person.name, person.score || 0]));
+      roster = names.map(name => ({ name, score: oldScores.get(name) || 0 }));
+      players = roster.map((person, index) => ({ ...person, index, impostor: false, vote: -1, active: true }));
+      impostorIndex = Math.floor(Math.random() * players.length);
+      players[impostorIndex].impostor = true;
+      secretPrompt = choosePrompt();
+      revealIndex = 0; revealed = false; voterIndex = 0; lastResults = null;
+      eliminationRound = 1; gameFinished = false;
+      renderRoleLinks();
+      showPanel('shareLinksPanel');
+    }
+    function renderRoleReveal() {
+      const player = players[revealIndex];
+      $('revealProgress').textContent = `Player ${revealIndex + 1} of ${players.length}`;
+      $('revealProgressBar').style.width = `${((revealIndex + 1) / players.length) * 100}%`;
+      $('revealPrompt').textContent = `Pass the device to ${player.name}. Make sure everyone else looks away.`;
+      $('roleCard').className = 'role-card';
+      $('roleIcon').textContent = '🔒'; $('roleTitle').textContent = 'Ready to check your role?';
+      $('roleInstructions').textContent = 'Tap “Reveal my role” when you are the only person looking at the screen.';
+      $('roleDetails').innerHTML = '';
+      $('revealBtn').classList.remove('hidden'); $('nextRevealBtn').classList.add('hidden');
+      $('nextRevealBtn').textContent = revealIndex === players.length - 1 ? 'Hide role & start discussion' : 'Hide role & pass device';
+      revealed = false;
+    }
+    function revealRole() {
+      if (revealed) return;
+      const player = players[revealIndex]; revealed = true;
+      if (player.impostor) {
+        $('roleCard').className = 'role-card impostor';
+        $('roleIcon').textContent = '🕵️'; $('roleTitle').textContent = 'YOU ARE THE IMPOSTOR!';
+        $('roleInstructions').textContent = 'You do not know the secret word. Listen to the clues, use WAS or WERE in your sentence, and try to blend in.';
+        $('roleDetails').innerHTML = `<div class="badge">Category: ${escapeHtml(secretPrompt.category)}</div><p><b>Bluff carefully.</b> Do not reveal your role.</p>`;
+      } else {
+        $('roleCard').className = 'role-card normal';
+        $('roleIcon').textContent = '🤫'; $('roleTitle').textContent = 'You are NOT the impostor.';
+        $('roleInstructions').textContent = 'Remember the secret word. Do not say it directly. When it is your turn, give a clue using WAS or WERE.';
+        $('roleDetails').innerHTML = `<div class="badge">Category: ${escapeHtml(secretPrompt.category)}</div><div class="role-word">${escapeHtml(secretPrompt.word)}</div><p class="main-message">Think of a natural sentence using <b>was</b> or <b>were</b> that hints at this word.</p>`;
+      }
+      $('revealBtn').classList.add('hidden'); $('nextRevealBtn').classList.remove('hidden');
+    }
+    function hideRoleAndPass() {
+      if (!revealed) return;
+      if (revealIndex < players.length - 1) {
+        revealIndex++; renderRoleReveal();
+      } else {
+        $('categoryBadge').textContent = `Category: ${secretPrompt.category}`;
+        $('discussionPlayers').innerHTML = players.map((p, i) => `<div class="player-pill"><span class="num">${i + 1}</span>${escapeHtml(p.name)}</div>`).join('');
+        showPanel('discussionPanel');
+      }
+    }
+    function encodeRolePayload(payload) {
+      return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    }
+    function decodeRolePayload(encoded) {
+      return JSON.parse(decodeURIComponent(escape(atob(encoded))));
+    }
+    function buildRoleUrl(player) {
+      const base = new URL(window.location.href);
+      base.search = '';
+      base.hash = '';
+      const payload = {
+        v: 1, name: player.name, impostor: player.impostor, category: secretPrompt.category,
+        word: player.impostor ? null : secretPrompt.word, round: roundNumber
+      };
+      return base.href + '#role=' + encodeURIComponent(encodeRolePayload(payload));
+    }
+    let generatedRoleLinks = [];
+    function renderRoleLinks() {
+      generatedRoleLinks = players.map(player => ({ name: player.name, url: buildRoleUrl(player) }));
+      $('hostSecret').innerHTML = `<b>Round ${roundNumber}:</b> Category: <b>${escapeHtml(secretPrompt.category)}</b> · Secret word: <b>${escapeHtml(secretPrompt.word)}</b> · Impostor: <b>${escapeHtml(players[impostorIndex].name)}</b>`;
+      const root = $('roleLinksList'); root.innerHTML = '';
+      generatedRoleLinks.forEach((item, index) => {
+        const row = document.createElement('div'); row.className = 'role-link-row';
+        const name = document.createElement('div'); name.className = 'role-link-name'; name.textContent = `${index + 1}. ${item.name}`;
+        const input = document.createElement('input'); input.readOnly = true; input.value = item.url; input.setAttribute('aria-label', `Private role link for ${item.name}`);
+        const copy = document.createElement('button'); copy.className = 'secondary'; copy.textContent = 'Copy link';
+        copy.addEventListener('click', () => copyText(item.url, copy));
+        row.append(name, input, copy); root.append(row);
+      });
+    }
+    async function copyText(text, button) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const old = button.textContent; button.textContent = 'Copied!';
+        setTimeout(() => { button.textContent = old; }, 1400);
+      } catch (error) {
+        const input = button.parentElement.querySelector('input');
+        if (input) { input.focus(); input.select(); }
+        alert('Clipboard access is unavailable. The link has been selected; copy it with Ctrl+C or Cmd+C.');
+      }
+    }
+    async function copyAllRoleLinks() {
+      const text = generatedRoleLinks.map(item => `${item.name}: ${item.url}`).join('\n\n');
+      try { await navigator.clipboard.writeText(text); alert('All participant links were copied. Send each one privately to its matching player.'); }
+      catch (error) { alert('Your browser blocked clipboard access. Copy the links individually using the Copy link buttons.'); }
+    }
+    function readParticipantPayload() {
+      const hash = window.location.hash;
+      if (!hash || !hash.startsWith('#role=')) return null;
+      try {
+        const encoded = new URLSearchParams(hash.slice(1)).get('role');
+        if (!encoded) return null;
+        const data = decodeRolePayload(encoded);
+        if (data.v !== 1 || typeof data.name !== 'string' || typeof data.impostor !== 'boolean' || typeof data.category !== 'string' || typeof data.round !== 'number') return null;
+        if (!data.impostor && typeof data.word !== 'string') return null;
+        return data;
+      } catch (error) {
+        console.error('Invalid participant role link:', error);
+        return null;
+      }
+    }
+    let participantRoleData = null;
+    let participantRoleRevealed = false;
+    function renderParticipantRole(data) {
+      participantRoleData = data;
+      $('participantRound').textContent = `ROUND ${data.round}`;
+      $('participantNameLine').textContent = `Private role link for ${data.name}. Do not share this link with other players.`;
+      resetParticipantRoleCard();
+    }
+    function resetParticipantRoleCard() {
+      participantRoleRevealed = false;
+      $('participantRoleCard').className = 'participant-role-card';
+      $('participantRoleIcon').textContent = '🔒';
+      $('participantRoleTitle').textContent = 'Ready to reveal your role?';
+      $('participantRoleInstructions').textContent = 'Make sure you are the only person looking at your screen, then reveal your role.';
+      $('participantRoleDetails').innerHTML = '';
+      $('participantRevealBtn').classList.remove('hidden');
+      $('participantHideBtn').classList.add('hidden');
+    }
+    function revealParticipantRole() {
+      if (!participantRoleData || participantRoleRevealed) return;
+      const data = participantRoleData; participantRoleRevealed = true;
+      const card = $('participantRoleCard');
+      if (data.impostor) {
+        card.className = 'participant-role-card impostor';
+        $('participantRoleIcon').textContent = '🕵️';
+        $('participantRoleTitle').textContent = 'YOU ARE THE IMPOSTOR';
+        $('participantRoleInstructions').textContent = 'You do not know the secret word. Listen carefully and improvise a clue sentence using was or were. Try to blend in.';
+        $('participantRoleDetails').innerHTML = `<div class="participant-badge">Category: ${escapeHtml(data.category)}</div><p><b>Do not reveal your role.</b> You must infer the word from the others’ clues.</p>`;
+      } else {
+        card.className = 'participant-role-card normal';
+        $('participantRoleIcon').textContent = '🤫';
+        $('participantRoleTitle').textContent = 'You are NOT the impostor';
+        $('participantRoleInstructions').textContent = 'Remember the secret word. Do not say it directly. Give a clue using was or were when the host calls your name.';
+        $('participantRoleDetails').innerHTML = `<div class="participant-badge">Category: ${escapeHtml(data.category)}</div><div class="participant-role-word">${escapeHtml(data.word)}</div><p>Think of a natural sentence with <b>was</b> or <b>were</b> that hints at this word.</p>`;
+      }
+      $('participantRevealBtn').classList.add('hidden');
+      $('participantHideBtn').classList.remove('hidden');
+    }
+    function hideParticipantRole() { resetParticipantRoleCard(); }
+    function showInvalidParticipantLink() {
+      document.querySelector('.site-shell').classList.add('hidden');
+      document.querySelector('.footer').classList.add('hidden');
+      $('participantView').classList.remove('hidden');
+      $('participantRound').textContent = 'INVALID LINK';
+      $('participantNameLine').textContent = 'This role link is invalid or incomplete. Ask the host to generate and send you a new link.';
+      $('participantRoleTitle').textContent = 'Role unavailable';
+      $('participantRoleInstructions').textContent = 'Return to the video call and contact the host.';
+      $('participantRevealBtn').classList.add('hidden');
+    }
+
+    function activePlayers() { return players.filter(player => player.active); }
+    function formatClock(seconds) { return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`; }
+    function stopPhaseTimer() {
+      if (phaseTimer) clearInterval(phaseTimer);
+      phaseTimer = null; timerPaused = false;
+      updateTimerControls();
+    }
+    function updateTimerControls() {
+      const discussionButton = $('pauseDiscussionTimerBtn');
+      const voteButton = $('pauseVoteTimerBtn');
+      if (discussionButton) discussionButton.textContent = timerPaused ? 'Resume timer' : 'Pause timer';
+      if (voteButton) voteButton.textContent = timerPaused ? 'Resume timer' : 'Pause timer';
+    }
+    function updatePhaseTimer() {
+      const formatted = formatClock(phaseTimeRemaining);
+      const discussion = $('discussionTimer');
+      const vote = $('voteTimer');
+      if (discussion) discussion.textContent = formatted;
+      if (vote) vote.textContent = formatted;
+      $('discussionTimerCard')?.classList.toggle('warning', phaseTimeRemaining <= 10);
+      $('voteTimerCard')?.classList.toggle('warning', phaseTimeRemaining <= 10);
+      if ($('discussionTimerNote')) $('discussionTimerNote').textContent = timerPaused ? 'Timer paused. Resume or end discussion to vote.' : 'At zero, the game moves to voting automatically.';
+      if ($('voteTimerNote')) $('voteTimerNote').textContent = timerPaused ? 'Timer paused. Resume or reveal the votes entered so far.' : 'At zero, incomplete votes are cancelled and must be tried again.';
+    }
+    function runPhaseTimer() {
+      if (phaseTimer || gameFinished) return;
+      phaseTimer = setInterval(() => {
+        phaseTimeRemaining = Math.max(0, phaseTimeRemaining - 1);
+        updatePhaseTimer();
+        if (phaseTimeRemaining <= 0) {
+          const mode = timerMode;
+          if (phaseTimer) clearInterval(phaseTimer);
+          phaseTimer = null; timerPaused = false; updateTimerControls();
+          if (mode === 'discussion') beginVoting(true);
+          else if (mode === 'vote') submitOnlineVotes(true);
+        }
+      }, 1000);
+    }
+    function startPhaseTimer(mode) {
+      stopPhaseTimer();
+      timerMode = mode;
+      phaseTimeRemaining = Number($('phaseSeconds')?.value || 60);
+      updatePhaseTimer();
+      runPhaseTimer();
+    }
+    function togglePhaseTimer() {
+      if (phaseTimer) {
+        clearInterval(phaseTimer); phaseTimer = null; timerPaused = true;
+      } else if (timerPaused && phaseTimeRemaining > 0) {
+        timerPaused = false; runPhaseTimer();
+      }
+      updateTimerControls(); updatePhaseTimer();
+    }
+    function renderActivePlayers() {
+      const alive = activePlayers();
+      $('discussionPlayers').innerHTML = players.map((player, index) => {
+        const active = player.active;
+        return `<div class="player-pill ${active ? '' : 'eliminated'}"><span class="num">${index + 1}</span>${escapeHtml(player.name)}${active ? '' : '<span class="state-tag">Out</span>'}</div>`;
+      }).join('');
+      $('categoryBadge').textContent = `Category: ${secretPrompt.category} · ${alive.length} active`;
+      const kicker = $('discussionPanel').querySelector('.section-kicker');
+      if (kicker) kicker.textContent = `03 / Collect statements · vote round ${eliminationRound}`;
+      $('goVoteBtn').disabled = gameFinished;
+    }
+    function beginOnlineDiscussion() {
+      if (gameFinished) return;
+      renderActivePlayers();
+      showPanel('discussionPanel');
+      startPhaseTimer('discussion');
+    }
+    function beginVoting(fromTimer = false) {
+      if (gameFinished) return;
+      stopPhaseTimer();
+      const alive = activePlayers();
+      if (alive.length <= 2 && players[impostorIndex]?.active) {
+        finishImpostorEscape('Only two players remain and the impostor has not been caught.');
+        return;
+      }
+      if (alive.length < 2) {
+        finishGroupWin('No suspects remain. The group has resolved the case.');
+        return;
+      }
+      players.forEach(player => player.vote = -1);
+      renderVoting();
+      showPanel('votePanel');
+      startPhaseTimer('vote');
+      if (fromTimer) $('voteTimerNote').textContent = 'Discussion time ended. Vote before the timer runs out.';
+    }
+    function renderVoting() {
+      const alive = activePlayers();
+      $('voteProgress').textContent = `${alive.length} active voters`;
+      $('voteProgressBar').style.width = '100%';
+      const root = $('onlineVoteRows'); root.innerHTML = '';
+      alive.forEach(voter => {
+        const card = document.createElement('div'); card.className = 'online-vote-card';
+        const label = document.createElement('label'); label.textContent = `Vote submitted by ${voter.name}`;
+        const select = document.createElement('select'); select.className = 'vote-select'; select.dataset.voter = String(voter.index);
+        select.setAttribute('aria-label', `Vote submitted by ${voter.name}`);
+        select.innerHTML = '<option value="">Select the suspected impostor…</option>' + alive.filter(candidate => candidate.index !== voter.index).map(candidate => `<option value="${candidate.index}">${escapeHtml(candidate.name)}</option>`).join('');
+        card.append(label, select); root.append(card);
+      });
+      const kicker = $('votePanel').querySelector('.section-kicker');
+      if (kicker) kicker.textContent = `04 / Make a judgment · vote round ${eliminationRound}`;
+      $('submitOnlineVotesBtn').textContent = 'Lock votes & reveal result →';
+    }
+    function submitOnlineVotes(auto = false) {
+      if (gameFinished || $('votePanel').classList.contains('hidden')) return;
+      const selects = Array.from($('onlineVoteRows').querySelectorAll('select'));
+      const alive = activePlayers();
+      const completed = selects.filter(select => select.value !== '');
+      if (!auto && completed.length !== alive.length) {
+        alert('Please record a vote for every active player before revealing the result.');
+        return;
+      }
+      // If the timer expires before every active player votes, cancel this ballot fairly.
+      if (auto && completed.length !== alive.length) {
+        players.forEach(player => player.vote = -1);
+        stopPhaseTimer();
+        lastResults = { kind: 'incomplete', totals: players.map(() => 0), leaders: [], validVotes: completed.length, activeCountAfter: alive.length };
+        renderResults(); showPanel('resultPanel');
+        return;
+      }
+      players.forEach(player => player.vote = -1);
+      selects.forEach(select => { players[Number(select.dataset.voter)].vote = Number(select.value); });
+      stopPhaseTimer();
+      calculateResults();
+    }
+    function calculateResults() {
+      const aliveBefore = activePlayers();
+      const totals = players.map(() => 0);
+      aliveBefore.forEach(player => { if (player.vote >= 0) totals[player.vote]++; });
+      const castVotes = aliveBefore.filter(player => player.vote >= 0).length;
+      if (castVotes === 0) {
+        lastResults = { kind: 'incomplete', totals, leaders: [], validVotes: 0, activeCountAfter: aliveBefore.length };
+        renderResults(); showPanel('resultPanel'); return;
+      }
+      const maxVotes = Math.max(...aliveBefore.map(player => totals[player.index]));
+      const leaders = aliveBefore.map(player => player.index).filter(index => totals[index] === maxVotes);
+      if (leaders.length !== 1) {
+        lastResults = { kind: 'tie', totals, leaders, validVotes: castVotes, activeCountAfter: aliveBefore.length };
+        renderResults(); showPanel('resultPanel'); return;
+      }
+      const suspectedIndex = leaders[0];
+      // Award a point to each active non-impostor who identified the impostor correctly this vote.
+      aliveBefore.forEach(player => {
+        if (!player.impostor && player.vote === impostorIndex) roster[player.index].score += 1;
+      });
+      if (suspectedIndex === impostorIndex) {
+        players.filter(player => !player.impostor).forEach(player => roster[player.index].score += 1);
+        gameFinished = true; stopPhaseTimer();
+        lastResults = { kind: 'caught', totals, leaders, validVotes: castVotes, activeCountAfter: aliveBefore.length, suspectedIndex };
+      } else {
+        players[suspectedIndex].active = false;
+        const aliveAfter = activePlayers();
+        if (aliveAfter.length <= 2 && players[impostorIndex].active) {
+          roster[impostorIndex].score += 2;
+          gameFinished = true; stopPhaseTimer();
+          lastResults = { kind: 'escapedTwo', totals, leaders, validVotes: castVotes, activeCountAfter: aliveAfter.length, suspectedIndex };
+        } else {
+          eliminationRound++;
+          lastResults = { kind: 'eliminated', totals, leaders, validVotes: castVotes, activeCountAfter: aliveAfter.length, suspectedIndex };
+        }
+      }
+      renderResults(); showPanel('resultPanel');
+    }
+    function finishImpostorEscape(message) {
+      if (gameFinished) return;
+      gameFinished = true; stopPhaseTimer();
+      roster[impostorIndex].score += 2;
+      lastResults = { kind: 'escapedTwo', totals: players.map(() => 0), leaders: [], validVotes: 0, activeCountAfter: activePlayers().length, detail: message, suspectedIndex: -1 };
+      renderResults(); showPanel('resultPanel');
+    }
+    function finishGroupWin(message) {
+      gameFinished = true; stopPhaseTimer();
+      players.filter(player => !player.impostor).forEach(player => roster[player.index].score += 1);
+      lastResults = { kind: 'caught', totals: players.map(() => 0), leaders: [], validVotes: 0, activeCountAfter: activePlayers().length, detail: message, suspectedIndex: -1 };
+      renderResults(); showPanel('resultPanel');
+    }
+    function renderResults() {
+      const { totals, leaders, kind, suspectedIndex, activeCountAfter, validVotes = 0, detail = '' } = lastResults;
+      $('resultRound').textContent = `Round ${roundNumber} · Vote ${Math.max(1, eliminationRound - (kind === 'eliminated' ? 1 : 0))}`;
+      const message = $('resultMessage');
+      if (kind === 'caught') {
+        message.className = 'feedback good';
+        message.innerHTML = `✅ <b>The group caught the impostor!</b><br>${detail ? escapeHtml(detail) + '<br>' : ''}${escapeHtml(players[impostorIndex].name)} was the impostor. The secret word was <b>${escapeHtml(secretPrompt.word)}</b> (${escapeHtml(secretPrompt.category)}). The regular players win this case.`;
+      } else if (kind === 'escapedTwo') {
+        message.className = 'feedback bad';
+        const eliminatedName = suspectedIndex >= 0 ? `${escapeHtml(players[suspectedIndex].name)} was innocent and has been eliminated. ` : '';
+        message.innerHTML = `🕵️ <b>The impostor wins!</b><br>${detail ? escapeHtml(detail) + ' ' : eliminatedName}${activeCountAfter} players remain, including the impostor. ${escapeHtml(players[impostorIndex].name)} wins this case. The secret word was <b>${escapeHtml(secretPrompt.word)}</b> (${escapeHtml(secretPrompt.category)}).`;
+      } else if (kind === 'eliminated') {
+        message.className = 'feedback bad';
+        message.innerHTML = `❌ <b>${escapeHtml(players[suspectedIndex].name)} was not the impostor.</b><br>That player is out of this case and cannot vote again. <b>${activeCountAfter} players remain.</b> Discuss the clues again, then vote for the next suspect. The impostor is still hidden.`;
+      } else if (kind === 'tie') {
+        message.className = 'feedback neutral';
+        message.innerHTML = `⚖️ <b>The vote is tied.</b><br>${leaders.map(index => escapeHtml(players[index].name)).join(' and ')} received the most votes. No one is eliminated; restart the vote and break the tie. (${validVotes} votes recorded.)`;
+      } else {
+        message.className = 'feedback neutral';
+        message.innerHTML = `⏱️ <b>Voting time expired before every active player voted.</b><br>No one is eliminated. Start the vote again and make sure every active player sends their choice. (${validVotes} of ${activeCountAfter} votes recorded.)`;
+      }
+      const voteLines = players.map((player, index) => {
+        const status = player.impostor && (kind === 'caught' || kind === 'escapedTwo') ? 'Impostor' : player.active ? 'Still in game' : 'Eliminated';
+        return `<tr><td>${escapeHtml(player.name)}${player.impostor && (kind === 'caught' || kind === 'escapedTwo') ? ' 🕵️' : ''}</td><td>${totals[index]} vote${totals[index] === 1 ? '' : 's'}</td><td>${leaders.includes(index) ? '<b>Top vote-getter</b>' : status}</td></tr>`;
+      }).join('');
+      $('voteResults').innerHTML = `<h3>Vote results</h3><table class="score-table"><thead><tr><th>Player</th><th>Votes received</th><th>Status</th></tr></thead><tbody>${voteLines}</tbody></table><p class="score-small">Each active player votes once per ballot. A tied vote eliminates nobody. Eliminated players stay out until the next case.</p>`;
+      $('scoreRows').innerHTML = [...roster].sort((a, b) => b.score - a.score).map(person => `<tr><td>${escapeHtml(person.name)}</td><td><b>${person.score}</b></td></tr>`).join('');
+      const continueBtn = $('continueActionBtn');
+      const nextRoundBtn = $('nextRoundBtn');
+      continueBtn.classList.add('hidden'); nextRoundBtn.classList.add('hidden');
+      if (kind === 'eliminated') {
+        continueBtn.textContent = 'Discuss & vote for the next suspect →';
+        continueBtn.classList.remove('hidden');
+        continueBtn.onclick = beginOnlineDiscussion;
+      } else if (kind === 'tie' || kind === 'incomplete') {
+        continueBtn.textContent = kind === 'tie' ? 'Vote again to break the tie →' : 'Restart voting →';
+        continueBtn.classList.remove('hidden');
+        continueBtn.onclick = () => beginVoting(false);
+      } else {
+        nextRoundBtn.classList.remove('hidden');
+      }
+    }
+    function nextRound() { stopPhaseTimer(); roundNumber++; startRound(); }
+    function editPlayers() { stopPhaseTimer(); renderPlayerInputs(); showPanel('setupPanel'); }
+    $('playerCount').addEventListener('change', renderPlayerInputs);
+    $('startBtn').addEventListener('click', () => { stopPhaseTimer(); if (roundNumber === 1 && players.length === 0) usedWords = []; startRound(); });
+    $('revealBtn').addEventListener('click', revealRole);
+    $('nextRevealBtn').addEventListener('click', hideRoleAndPass);
+    $('goVoteBtn').addEventListener('click', () => beginVoting(false));
+    $('pauseDiscussionTimerBtn').addEventListener('click', togglePhaseTimer);
+    $('pauseVoteTimerBtn').addEventListener('click', togglePhaseTimer);
+    $('submitOnlineVotesBtn').addEventListener('click', submitOnlineVotes);
+    $('nextRoundBtn').addEventListener('click', nextRound);
+    $('editPlayersBtn').addEventListener('click', () => { stopPhaseTimer(); editPlayers(); });
+    $('backToSetupBtn').addEventListener('click', () => { stopPhaseTimer(); editPlayers(); });
+    $('beginOnlineDiscussionBtn').addEventListener('click', beginOnlineDiscussion);
+    $('copyAllLinksBtn').addEventListener('click', copyAllRoleLinks);
+    $('participantRevealBtn').addEventListener('click', revealParticipantRole);
+    $('participantHideBtn').addEventListener('click', hideParticipantRole);
+    const rolePayloadFromUrl = readParticipantPayload();
+    if (rolePayloadFromUrl) {
+      document.querySelector('.site-shell').classList.add('hidden');
+      document.querySelector('.footer').classList.add('hidden');
+      $('participantView').classList.remove('hidden');
+      renderParticipantRole(rolePayloadFromUrl);
+    } else if (window.location.hash.startsWith('#role=')) {
+      showInvalidParticipantLink();
+    } else {
+      renderPlayerInputs();
+      loadPrompts();
+    }
+
+  </script>
+</body>
+
+</html>

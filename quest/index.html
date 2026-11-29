@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f3f0e9" />
+  <title>Past Tense Quest — English Verb Challenge</title>
+  <style>
+    :root {
+      --bg: #f3f0e9;
+      --panel: #fffdf8;
+      --panel2: #e9eef3;
+      --ink: #17263c;
+      --muted: #66758b;
+      --lime: #ff784f;
+      --cyan: #279d98;
+      --pink: #d96b85;
+      --gold: #d99b25;
+      --red: #d94e55;
+      --line: #d8dfe5;
+      --shadow: 0 22px 55px #24364b18
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 8% 5%, #ffdfcf 0, transparent 24%), radial-gradient(circle at 95% 90%, #d9edeb 0, transparent 28%), var(--bg);
+      color: var(--ink);
+      font: 16px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      min-height: 100vh
+    }
+
+    button,
+    input,
+    select {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer;
+      border: 0
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 3px
+    }
+
+    .shell {
+      max-width: 1220px;
+      margin: auto;
+      padding: 24px
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 1000;
+      letter-spacing: .07em
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      box-shadow: 0 5px 0 #aab7c4
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .19em;
+      font-weight: 800
+    }
+
+    .pill {
+      border: 1px solid #b9d8d5;
+      background: #e2f1ed;
+      color: #237c77;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase
+    }
+
+    .screen {
+      display: none
+    }
+
+    .screen.active {
+      display: block
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.13fr .87fr;
+      gap: 34px;
+      align-items: center;
+      min-height: 555px
+    }
+
+    .eyebrow {
+      color: #d95d3d;
+      font-size: 11px;
+      font-weight: 1000;
+      letter-spacing: .2em;
+      text-transform: uppercase
+    }
+
+    .hero h1 {
+      font-size: clamp(50px, 7.8vw, 94px);
+      line-height: .89;
+      letter-spacing: -.075em;
+      margin: 16px 0 23px
+    }
+
+    .hero h1 span {
+      color: var(--lime)
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 585px
+    }
+
+    .hero-art {
+      min-height: 365px;
+      position: relative;
+      display: grid;
+      place-items: center
+    }
+
+    .orbit {
+      width: min(365px, 78vw);
+      aspect-ratio: 1;
+      border: 2px dashed #9aabb8;
+      border-radius: 46% 54% 52% 48%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      transform: rotate(-8deg);
+      background: #ffffff62
+    }
+
+    .orbit:before,
+    .orbit:after {
+      content: "";
+      position: absolute;
+      border: 1px solid #9aabb855;
+      border-radius: 50%;
+      inset: 26px
+    }
+
+    .orbit:after {
+      inset: 62px
+    }
+
+    .core {
+      width: 156px;
+      height: 156px;
+      border-radius: 34px;
+      background: var(--cyan);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 47px;
+      font-weight: 1000;
+      letter-spacing: -.07em;
+      transform: rotate(8deg);
+      box-shadow: 10px 12px 0 #176d6a
+    }
+
+    .float {
+      position: absolute;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+      transform: rotate(8deg)
+    }
+
+    .f1 {
+      top: 25px;
+      left: 0
+    }
+
+    .f2 {
+      right: -7px;
+      top: 82px;
+      background: #fff0e9;
+      color: #c45134
+    }
+
+    .f3 {
+      bottom: 27px;
+      left: 12px;
+      background: #e4f2ef;
+      color: #237c77
+    }
+
+    .f4 {
+      bottom: 63px;
+      right: -1px
+    }
+
+    .btn {
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-weight: 950;
+      letter-spacing: .025em;
+      transition: transform .15s, filter .15s
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03)
+    }
+
+    .btn:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+      transform: none;
+      filter: none;
+      box-shadow: none
+    }
+
+    .primary {
+      background: var(--lime);
+      color: #fff;
+      box-shadow: 0 5px 0 #c75c3b
+    }
+
+    .secondary {
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 0 4px 0 #0e1828
+    }
+
+    .ghost {
+      background: transparent;
+      border: 1px solid #bac5ce;
+      color: var(--muted)
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 26px
+    }
+
+    .setup {
+      max-width: 850px;
+      margin: 30px auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 25px;
+      padding: clamp(21px, 4vw, 38px);
+      box-shadow: var(--shadow)
+    }
+
+    .setup h2 {
+      font-size: 32px;
+      letter-spacing: -.04em;
+      margin: 0 0 8px
+    }
+
+    .sub {
+      color: var(--muted);
+      margin: 0 0 24px
+    }
+
+    .fieldgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px
+    }
+
+    .field label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 950;
+      letter-spacing: .12em;
+      text-transform: uppercase
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      background: #f7f8f6;
+      color: var(--ink);
+      border-radius: 11px
+    }
+
+    .team-fields {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .team-fields input {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: #f7f8f6;
+      color: var(--ink);
+      border-radius: 11px
+    }
+
+    .setup-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-top: 24px;
+      flex-wrap: wrap
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .grammar-note {
+      margin-top: 19px;
+      padding: 15px 17px;
+      background: #eaf4f1;
+      border-left: 4px solid var(--cyan);
+      border-radius: 9px;
+      color: #315b5a;
+      font-size: 14px
+    }
+
+    .grammar-note b {
+      color: #176d6a
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 15px
+    }
+
+    .hudbox {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 11px 15px;
+      box-shadow: 0 5px 16px #24364b0b
+    }
+
+    .hudbox small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 950;
+      letter-spacing: .13em;
+      text-transform: uppercase
+    }
+
+    .hudbox strong {
+      font-size: 19px
+    }
+
+    .turn {
+      text-align: center
+    }
+
+    .turn strong {
+      color: var(--cyan)
+    }
+
+    .hudright {
+      text-align: right
+    }
+
+    .progress {
+      height: 8px;
+      background: #dce2e5;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 13px 0 21px
+    }
+
+    .progress>div {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--lime), var(--cyan));
+      transition: width .3s
+    }
+
+    .gamegrid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 18px
+    }
+
+    .question-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: clamp(20px, 4vw, 35px);
+      min-height: 455px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden
+    }
+
+    .question-card:after {
+      content: "PAST";
+      position: absolute;
+      right: 7px;
+      bottom: -48px;
+      font-size: 128px;
+      font-weight: 1000;
+      letter-spacing: -.09em;
+      color: #17263c08;
+      pointer-events: none
+    }
+
+    .qtop {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      z-index: 1
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: #e4f2ef;
+      color: #237c77;
+      font-size: 11px;
+      font-weight: 950;
+      letter-spacing: .09em;
+      text-transform: uppercase
+    }
+
+    .timer {
+      font-variant-numeric: tabular-nums;
+      color: #b47b12;
+      font-weight: 1000
+    }
+
+    .timer.low {
+      color: var(--red);
+      animation: pulse .7s infinite alternate
+    }
+
+    @keyframes pulse {
+      to {
+        opacity: .45
+      }
+    }
+
+    .qprompt {
+      font-size: clamp(25px, 3.2vw, 37px);
+      line-height: 1.2;
+      letter-spacing: -.04em;
+      margin: 31px 0 21px;
+      max-width: 760px;
+      position: relative;
+      z-index: 1
+    }
+
+    .qprompt em {
+      color: #df6544;
+      font-style: normal
+    }
+
+    .sentence {
+      padding: 20px;
+      background: #f4f6f4;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font-size: clamp(18px, 2.2vw, 23px);
+      line-height: 1.55;
+      margin: 22px 0;
+      position: relative;
+      z-index: 1;
+      color: #263a51
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      position: relative;
+      z-index: 1
+    }
+
+    .option {
+      padding: 14px 16px;
+      text-align: left;
+      background: #f0f3f4;
+      color: var(--ink);
+      border: 1px solid #d6dfe4;
+      border-radius: 12px;
+      font-weight: 800;
+      min-height: 60px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      transition: .15s
+    }
+
+    .option:hover:not(:disabled) {
+      background: #e4f2ef;
+      border-color: var(--cyan);
+      transform: translateY(-2px)
+    }
+
+    .option .letter {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--ink);
+      color: white;
+      font-size: 12px
+    }
+
+    .option.correct {
+      border-color: var(--cyan);
+      background: #e0f1ed
+    }
+
+    .option.wrong {
+      border-color: var(--red);
+      background: #fff0ed
+    }
+
+    .option:disabled {
+      cursor: default
+    }
+
+    .type-answer {
+      display: flex;
+      gap: 10px;
+      position: relative;
+      z-index: 1
+    }
+
+    .type-answer input {
+      flex: 1;
+      min-width: 0;
+      padding: 15px;
+      background: #f4f6f4;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--ink);
+      font-size: 18px
+    }
+
+    .feedback {
+      margin-top: 18px;
+      min-height: 66px;
+      position: relative;
+      z-index: 1
+    }
+
+    .feedback-box {
+      border-radius: 12px;
+      padding: 13px 15px;
+      background: #f4f6f4;
+      border: 1px solid var(--line)
+    }
+
+    .feedback-box.good {
+      border-color: #83c4b5;
+      background: #e8f5f1
+    }
+
+    .feedback-box.bad {
+      border-color: #e5a0a0;
+      background: #fff0ed
+    }
+
+    .feedback-box strong {
+      display: block;
+      margin-bottom: 3px
+    }
+
+    .feedback-box span {
+      color: #5a6879;
+      font-size: 14px
+    }
+
+    .qcontrols {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+      position: relative;
+      z-index: 1
+    }
+
+    .qcontrols .btn {
+      padding: 10px 14px;
+      font-size: 13px
+    }
+
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    .sidecard {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 17px;
+      box-shadow: 0 5px 16px #24364b08
+    }
+
+    .sidecard h3 {
+      font-size: 11px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 13px
+    }
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 0;
+      border-bottom: 1px solid #e5e9ec
+    }
+
+    .score-row:last-child {
+      border: 0
+    }
+
+    .score-name {
+      font-weight: 850;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .dot {
+      height: 9px;
+      width: 9px;
+      border-radius: 50%;
+      background: var(--lime)
+    }
+
+    .score-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 1000;
+      color: #218b86
+    }
+
+    .mini-stat {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+      margin: 8px 0
+    }
+
+    .mini-stat b {
+      color: var(--ink)
+    }
+
+    .word-chip {
+      display: inline-block;
+      background: #e8f0f0;
+      border: 1px solid #c8dedd;
+      color: #286c69;
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin: 3px 3px 0 0
+    }
+
+    .empty {
+      color: #8b96a3;
+      font-size: 13px
+    }
+
+    .result {
+      max-width: 930px;
+      margin: 35px auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: clamp(22px, 4vw, 40px);
+      box-shadow: var(--shadow)
+    }
+
+    .winner {
+      text-align: center;
+      padding: 25px 0
+    }
+
+    .trophy {
+      font-size: 62px
+    }
+
+    .winner h1 {
+      font-size: clamp(38px, 7vw, 62px);
+      line-height: 1;
+      letter-spacing: -.06em;
+      margin: 10px 0
+    }
+
+    .winner h1 span {
+      color: var(--lime)
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px
+    }
+
+    .learned {
+      max-height: 420px;
+      overflow: auto
+    }
+
+    .learned-item {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .learned-item strong {
+      color: #d95d3d;
+      font-size: 17px
+    }
+
+    .learned-item small {
+      color: var(--muted)
+    }
+
+    .learned-item p {
+      margin: 4px 0;
+      color: #44546a;
+      font-size: 14px
+    }
+
+    .footer {
+      text-align: center;
+      color: #84909a;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      margin: 30px 0 10px
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    @media(max-width:850px) {
+      .hero {
+        grid-template-columns: 1fr
+      }
+
+      .hero-art {
+        min-height: 290px
+      }
+
+      .gamegrid {
+        grid-template-columns: 1fr
+      }
+
+      .side {
+        display: grid;
+        grid-template-columns: 1fr 1fr
+      }
+
+      .sidecard:last-child {
+        grid-column: 1/-1
+      }
+
+      .hud {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .turn {
+        grid-column: 1/-1;
+        grid-row: 2
+      }
+
+      .hudright {
+        text-align: right
+      }
+    }
+
+    @media(max-width:560px) {
+      .shell {
+        padding: 15px
+      }
+
+      .top {
+        margin-bottom: 15px
+      }
+
+      .pill {
+        font-size: 9px
+      }
+
+      .fieldgrid,
+      .team-fields,
+      .options,
+      .result-grid {
+        grid-template-columns: 1fr
+      }
+
+      .side {
+        grid-template-columns: 1fr
+      }
+
+      .sidecard:last-child {
+        grid-column: auto
+      }
+
+      .hudbox {
+        padding: 9px
+      }
+
+      .hudbox strong {
+        font-size: 16px
+      }
+
+      .hero h1 {
+        font-size: 56px
+      }
+
+      .core {
+        width: 128px;
+        height: 128px;
+        font-size: 39px
+      }
+
+      .float {
+        font-size: 11px;
+        padding: 8px 10px
+      }
+
+      .type-answer {
+        flex-direction: column
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="shell">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">↶</div>
+        <div>PAST TENSE QUEST<small>A1–A2 PAST SIMPLE GAME</small></div>
+      </div>
+      <div class="pill">PAST SIMPLE · A1–A2</div>
+    </header>
+
+    <section id="welcome" class="screen active">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Learn words · Talk about yesterday</div>
+          <h1>YESTERDAY<br><span>QUEST.</span></h1>
+          <p class="lead">Play with your class. Learn common English verbs and practise the Past Simple. Each player
+            answers 25 short questions about 25 different verbs.</p>
+          <div class="actions"><button class="btn primary" onclick="showSetup()">PLAY <span
+                aria-hidden="true">→</span></button><button class="btn secondary" onclick="showHow()">HOW TO
+              PLAY</button></div>
+          <p class="note" style="margin-top:18px">Open this file in your browser. No internet is needed.</p>
+        </div>
+        <div class="hero-art">
+          <div class="orbit">
+            <div class="core">DID?</div>
+            <div class="float f1">GO → WENT</div>
+            <div class="float f2">YESTERDAY</div>
+            <div class="float f3">✦ REGULAR + IRREGULAR</div>
+            <div class="float f4">WRITE · WROTE</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="screen">
+      <div class="setup">
+        <div class="eyebrow">Quick instructions</div>
+        <h2>How to play</h2>
+        <p class="sub">Each player answers 25 short questions. Each question uses a different verb.</p>
+        <ol style="padding-left:22px;line-height:1.9;color:#42536a">
+          <li>Add <b>2 to 36 players</b>.</li>
+          <li>Each player answers <b>25 questions about 25 different verbs</b>. Players take turns, one question at a
+            time.</li>
+          <li>The game has <b>1,012 questions</b>. A question does not repeat on this browser.</li>
+          <li>A correct answer gives <b>100 points</b>. A hint takes away 20 points. Three correct answers in a row give
+            25 extra points.</li>
+          <li>Read the example. Then say a new sentence with the verb.</li>
+        </ol>
+        <div class="grammar-note"><b>PAST SIMPLE</b><br>Positive: <b>I played</b> football.<br>Negative: I <b>didn't
+            play</b> football.<br>Question: <b>Did</b> you <b>play</b> football?<br>Many verbs add <b>-ed</b>. Some
+          verbs change: <b>go → went</b>.</div>
+        <div class="actions"><button class="btn primary" onclick="showSetup()">START THE GAME</button><button
+            class="btn ghost" onclick="showScreen('welcome')">BACK</button></div>
+      </div>
+    </section>
+
+    <section id="setup" class="screen">
+      <div class="setup">
+        <div class="eyebrow">Game configuration</div>
+        <h2>Set up the game.</h2>
+        <p class="sub">Each player gets 25 questions about 25 different verbs. Questions are saved when the game starts.
+        </p>
+        <div class="fieldgrid">
+          <div class="field"><label for="teamCount">Number of participants</label><select id="teamCount"
+              onchange="renderTeamInputs();updateCapacity()">
+              <option value="1" selected>1 participants</option>
+              <option value="2">2 participants</option>
+              <option value="3">3 participants</option>
+              <option value="4">4 participants</option>
+              <option value="5">5 participants</option>
+              <option value="6">6 participants</option>
+            </select></div>
+          <div class="field"><label for="category">Word list</label><select id="category" onchange="updateCapacity()">
+              <option value="all">All basic verbs (A1–A2)</option>
+            </select></div>
+          <div class="field"><label>Questions per participant</label><input type="text" value="25 questions" readonly />
+          </div>
+          <div class="field"><label for="timeLimit">Time per question</label><select id="timeLimit">
+              <option value="20">20 seconds</option>
+              <option value="30" selected>30 seconds</option>
+              <option value="45">45 seconds</option>
+              <option value="0">No timer</option>
+            </select></div>
+        </div>
+        <div class="team-fields" id="teamInputs"></div>
+        <div id="capacityNote" class="grammar-note" aria-live="polite">Checking available questions…</div>
+        <div class="setup-footer"><span class="note">Each player gets 25 different verbs. Players take turns.</span>
+          <div class="actions" style="margin:0"><button class="btn ghost" onclick="resetQuestionHistory()">RESET USED
+              QUESTIONS</button><button class="btn ghost" onclick="showScreen('welcome')">BACK</button><button
+              class="btn primary" id="startBtn" onclick="startGame()">START GAME →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="game" class="screen">
+      <div class="hud">
+        <div class="hudbox"><small>Player questions</small><strong id="questionCounter">01 / 25</strong></div>
+        <div class="hudbox turn"><small>Now playing</small><strong id="currentTeam">Participant 1</strong></div>
+        <div class="hudbox hudright"><small>Question type</small><strong id="roundType">BASE FORM</strong></div>
+      </div>
+      <div class="progress">
+        <div id="progressBar"></div>
+      </div>
+      <div class="gamegrid">
+        <main class="question-card">
+          <div class="qtop"><span class="tag" id="categoryTag">✦ PAST SIMPLE</span><span class="timer" id="timer">⏱
+              30s</span></div>
+          <h2 id="prompt" class="qprompt">What is the base form of <em>went</em>?</h2>
+          <div id="questionBody"></div>
+          <div class="feedback" id="feedback" aria-live="polite"></div>
+          <div class="qcontrols"><button class="btn secondary" id="hintBtn" onclick="useHint()">💡 HINT <span
+                id="hintCost">−20 PTS</span></button><button class="btn ghost"
+              onclick="skipQuestion()">SKIP</button><button class="btn primary hidden" id="nextBtn"
+              onclick="nextQuestion()">NEXT →</button></div>
+        </main>
+        <aside class="side">
+          <div class="sidecard">
+            <h3>Player scores</h3>
+            <div id="scoreboard"></div>
+          </div>
+          <div class="sidecard">
+            <h3>Game score</h3>
+            <div class="mini-stat"><span>Correct</span><b id="correctStat">0</b></div>
+            <div class="mini-stat"><span>In a row</span><b id="streakStat">0 🔥</b></div>
+            <div class="mini-stat"><span>Verbs learned</span><b id="wordsStat">0</b></div>
+          </div>
+          <div class="sidecard">
+            <h3>Past verbs</h3>
+            <div id="usedWords" class="empty">Your verbs will appear here.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="results" class="screen">
+      <div class="result">
+        <div class="winner">
+          <div class="trophy">🏆</div>
+          <div class="eyebrow">The time trip is over</div>
+          <h1 id="winnerTitle">TEAM <span>1</span> WINS!</h1>
+          <p class="lead" style="margin:0 auto">Great work! Every player answered 25 Past Simple questions.</p>
+        </div>
+        <div class="result-grid">
+          <div class="sidecard">
+            <h3>Final scores</h3>
+            <div id="finalScores"></div>
+          </div>
+          <div class="sidecard">
+            <h3>Past Simple words</h3>
+            <p class="note">Read the verbs. Say one Past Simple sentence for each verb.</p>
+            <div id="finalWordCount" style="font-size:34px;font-weight:1000;color:var(--lime);margin:10px 0">16 verbs
+            </div><button class="btn secondary" onclick="downloadVocabulary()">DOWNLOAD WORD LIST ↓</button>
+          </div>
+        </div>
+        <div class="sidecard learned" style="margin-top:18px">
+          <h3>Words learned</h3>
+          <div id="learnedList"></div>
+        </div>
+        <div class="actions"><button class="btn primary" onclick="restartGame()">PLAY AGAIN ↻</button><button
+            class="btn ghost" onclick="showScreen('welcome')">HOME</button></div>
+      </div>
+    </section>
+    <div class="footer">PAST TENSE QUEST · A1–A2 CLASSROOM GAME · PAST SIMPLE</div>
+  </div>
+  <script>
+    const WORDS = [
+      {w: 'went', base: 'go', cat: 'basic', es: 'ir', def: 'Past form of go. (irregular)', ex: 'I went to school.', hint: 'It starts with W.'},
+      {w: 'did', base: 'do', cat: 'basic', es: 'hacer', def: 'Past form of do. (irregular)', ex: 'She did her homework.', hint: 'It starts with D.'},
+      {w: 'had', base: 'have', cat: 'basic', es: 'tener; tomar', def: 'Past form of have. (irregular)', ex: 'We had lunch at home.', hint: 'It starts with H.'},
+      {w: 'ate', base: 'eat', cat: 'basic', es: 'comer', def: 'Past form of eat. (irregular)', ex: 'He ate an apple.', hint: 'It starts with A.'},
+      {w: 'drank', base: 'drink', cat: 'basic', es: 'beber', def: 'Past form of drink. (irregular)', ex: 'I drank water.', hint: 'It starts with D.'},
+      {w: 'saw', base: 'see', cat: 'basic', es: 'ver', def: 'Past form of see. (irregular)', ex: 'She saw a dog.', hint: 'It starts with S.'},
+      {w: 'came', base: 'come', cat: 'basic', es: 'venir', def: 'Past form of come. (irregular)', ex: 'My friend came to my house.', hint: 'It starts with C.'},
+      {w: 'got', base: 'get', cat: 'basic', es: 'obtener; recibir', def: 'Past form of get. (irregular)', ex: 'He got a new bag.', hint: 'It starts with G.'},
+      {w: 'made', base: 'make', cat: 'basic', es: 'hacer; preparar', def: 'Past form of make. (irregular)', ex: 'I made a cake.', hint: 'It starts with M.'},
+      {w: 'took', base: 'take', cat: 'basic', es: 'tomar; llevar', def: 'Past form of take. (irregular)', ex: 'We took a photo.', hint: 'It starts with T.'},
+      {w: 'bought', base: 'buy', cat: 'basic', es: 'comprar', def: 'Past form of buy. (irregular)', ex: 'She bought a book.', hint: 'It starts with B.'},
+      {w: 'gave', base: 'give', cat: 'basic', es: 'dar', def: 'Past form of give. (irregular)', ex: 'He gave me a pen.', hint: 'It starts with G.'},
+      {w: 'found', base: 'find', cat: 'basic', es: 'encontrar', def: 'Past form of find. (irregular)', ex: 'I found my keys.', hint: 'It starts with F.'},
+      {w: 'met', base: 'meet', cat: 'basic', es: 'conocer; reunirse', def: 'Past form of meet. (irregular)', ex: 'They met a new teacher.', hint: 'It starts with M.'},
+      {w: 'ran', base: 'run', cat: 'basic', es: 'correr', def: 'Past form of run. (irregular)', ex: 'The boy ran in the park.', hint: 'It starts with R.'},
+      {w: 'sat', base: 'sit', cat: 'basic', es: 'sentarse', def: 'Past form of sit. (irregular)', ex: 'I sat on a chair.', hint: 'It starts with S.'},
+      {w: 'slept', base: 'sleep', cat: 'basic', es: 'dormir', def: 'Past form of sleep. (irregular)', ex: 'The baby slept well.', hint: 'It starts with S.'},
+      {w: 'read', base: 'read', cat: 'basic', es: 'leer', def: 'Past form of read. (same spelling, different sound)', ex: 'I read a story.', hint: 'The spelling is the same. The sound is different.'},
+      {w: 'wrote', base: 'write', cat: 'basic', es: 'escribir', def: 'Past form of write. (irregular)', ex: 'She wrote a letter.', hint: 'It starts with W.'},
+      {w: 'spoke', base: 'speak', cat: 'basic', es: 'hablar', def: 'Past form of speak. (irregular)', ex: 'We spoke English in class.', hint: 'It starts with S.'},
+      {w: 'said', base: 'say', cat: 'basic', es: 'decir', def: 'Past form of say. (irregular)', ex: 'He said hello.', hint: 'It starts with S.'},
+      {w: 'told', base: 'tell', cat: 'basic', es: 'contar; decir', def: 'Past form of tell. (irregular)', ex: 'My mom told me a story.', hint: 'It starts with T.'},
+      {w: 'left', base: 'leave', cat: 'basic', es: 'salir; dejar', def: 'Past form of leave. (irregular)', ex: 'They left home early.', hint: 'It starts with L.'},
+      {w: 'felt', base: 'feel', cat: 'basic', es: 'sentir', def: 'Past form of feel. (irregular)', ex: 'I felt happy.', hint: 'It starts with F.'},
+      {w: 'played', base: 'play', cat: 'basic', es: 'jugar; tocar', def: 'Past form of play. (change y to i + -ed)', ex: 'We played football.', hint: 'Add -ed.'},
+      {w: 'watched', base: 'watch', cat: 'basic', es: 'ver; mirar', def: 'Past form of watch. (add -ed)', ex: 'He watched TV.', hint: 'Add -ed.'},
+      {w: 'listened', base: 'listen', cat: 'basic', es: 'escuchar', def: 'Past form of listen. (add -ed)', ex: 'She listened to music.', hint: 'Add -ed.'},
+      {w: 'walked', base: 'walk', cat: 'basic', es: 'caminar', def: 'Past form of walk. (add -ed)', ex: 'I walked to school.', hint: 'Add -ed.'},
+      {w: 'talked', base: 'talk', cat: 'basic', es: 'hablar', def: 'Past form of talk. (add -ed)', ex: 'I talked to my friend.', hint: 'Add -ed.'},
+      {w: 'worked', base: 'work', cat: 'basic', es: 'trabajar', def: 'Past form of work. (add -ed)', ex: 'My dad worked on Monday.', hint: 'Add -ed.'},
+      {w: 'studied', base: 'study', cat: 'basic', es: 'estudiar', def: 'Past form of study. (change y to i + -ed)', ex: 'They studied English.', hint: 'Change Y to I and add -ed.'},
+      {w: 'cleaned', base: 'clean', cat: 'basic', es: 'limpiar', def: 'Past form of clean. (add -ed)', ex: 'I cleaned my room.', hint: 'Add -ed.'},
+      {w: 'cooked', base: 'cook', cat: 'basic', es: 'cocinar', def: 'Past form of cook. (add -ed)', ex: 'She cooked rice.', hint: 'Add -ed.'},
+      {w: 'washed', base: 'wash', cat: 'basic', es: 'lavar', def: 'Past form of wash. (add -ed)', ex: 'He washed the car.', hint: 'Add -ed.'},
+      {w: 'opened', base: 'open', cat: 'basic', es: 'abrir', def: 'Past form of open. (add -ed)', ex: 'I opened the door.', hint: 'Add -ed.'},
+      {w: 'closed', base: 'close', cat: 'basic', es: 'cerrar', def: 'Past form of close. (add -d)', ex: 'She closed the window.', hint: 'Add -d.'},
+      {w: 'helped', base: 'help', cat: 'basic', es: 'ayudar', def: 'Past form of help. (add -ed)', ex: 'We helped our teacher.', hint: 'Add -ed.'},
+      {w: 'called', base: 'call', cat: 'basic', es: 'llamar', def: 'Past form of call. (add -ed)', ex: 'I called my friend.', hint: 'Add -ed.'},
+      {w: 'visited', base: 'visit', cat: 'basic', es: 'visitar', def: 'Past form of visit. (add -ed)', ex: 'We visited my grandma.', hint: 'Add -ed.'},
+      {w: 'lived', base: 'live', cat: 'basic', es: 'vivir', def: 'Past form of live. (add -d)', ex: 'He lived in Bogotá.', hint: 'Add -d.'},
+      {w: 'wanted', base: 'want', cat: 'basic', es: 'querer', def: 'Past form of want. (add -ed)', ex: 'I wanted a new toy.', hint: 'Add -ed.'},
+      {w: 'started', base: 'start', cat: 'basic', es: 'comenzar', def: 'Past form of start. (add -ed)', ex: 'The class started at eight.', hint: 'Add -ed.'},
+      {w: 'danced', base: 'dance', cat: 'basic', es: 'bailar', def: 'Past form of dance. (add -d)', ex: 'They danced at the party.', hint: 'Add -d.'},
+      {w: 'jumped', base: 'jump', cat: 'basic', es: 'saltar', def: 'Past form of jump. (add -ed)', ex: 'The cat jumped on the bed.', hint: 'Add -ed.'},
+    ];
+    const CAT_NAMES = {basic: 'Basic verbs (A1–A2)'};
+    const QUESTIONS_PER_PARTICIPANT = 25;
+    const HISTORY_KEY = 'pastTenseQuestUsedQuestionIds_A1A2_v1';
+    const $ = id => document.getElementById(id);
+    function showScreen(id) {document.querySelectorAll('.screen').forEach(x => x.classList.remove('active')); $(id).classList.add('active')}
+    function showSetup() {renderTeamInputs(); updateCapacity(); showScreen('setup')}
+    function showHow() {showScreen('how')}
+    function renderTeamInputs() {let n = +$('teamCount').value; let old = [...document.querySelectorAll('#teamInputs input')].map(x => x.value); $('teamInputs').innerHTML = ''; for (let i = 0; i < n; i++) {let inp = document.createElement('input'); inp.maxLength = 22; inp.placeholder = `Participant ${i + 1} name`; inp.value = old[i] || `Participant ${i + 1}`; inp.setAttribute('aria-label', `Participant ${i + 1} name`); $('teamInputs').appendChild(inp)} }
+    function shuffle(a) {let b = [...a]; for (let i = b.length - 1; i > 0; i--) {let j = Math.floor(Math.random() * (i + 1));[b[i], b[j]] = [b[j], b[i]]} return b}
+    function escapeHtml(s) {return String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]))}
+    function normalize(s) {return String(s).toLowerCase().trim().replace(/[’']/g, "'").replace(/[.!?,]/g, '').replace(/\s+/g, ' ')}
+    function escRegExp(s) {return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}
+    function uniqueOptions(answer, candidates) {let clean = [...new Set(candidates.map(x => String(x)).filter(x => normalize(x) !== normalize(answer)))]; let fallback = ['go', 'went', 'take', 'took', 'make', 'made', 'write', 'wrote', 'see', 'saw', 'visit', 'visited']; for (const x of fallback) {if (clean.length >= 3) break; if (normalize(x) !== normalize(answer) && !clean.some(y => normalize(y) === normalize(x))) clean.push(x)} return shuffle([String(answer), ...shuffle(clean).slice(0, 3)])}
+    function thirdPerson(phrase) {let p = phrase.split(' '); let v = p[0]; if (/[^aeiou]y$/i.test(v)) v = v.slice(0, -1) + 'ies'; else if (/(s|sh|ch|x|z|o)$/i.test(v)) v += 'es'; else v += 's'; p[0] = v; return p.join(' ')}
+    function ingForm(phrase) {let p = phrase.split(' '); let v = p[0]; if (/ie$/i.test(v)) v = v.slice(0, -2) + 'ying'; else if (/e$/i.test(v) && !/(ee|ye|oe)$/i.test(v)) v = v.slice(0, -1) + 'ing'; else v += 'ing'; p[0] = v; return p.join(' ')}
+    const TIME_PHRASES = ['Yesterday', 'Last week', 'Last night', 'Two days ago', 'Last Sunday', 'Last year'];
+    const QUESTION_SUBJECTS = ['you', 'he', 'she', 'they'];
+    const AFTER_SUBJECTS = ['I', 'He', 'We', 'My friends'];
+    function removePastTimePhrase(sentence) {return sentence.replace(/\b(yesterday morning|yesterday afternoon|yesterday evening|yesterday|last weekend|last week|last month|last year|last night|last Friday|last Saturday|last Sunday|last Monday|this morning|on Monday|on Saturday)\b/gi, '').replace(/\s{2,}/g, ' ').replace(/\s+([,.!?])/g, '$1').replace(/,\s*,/g, ',').replace(/^[\s,.;:]+|[\s,.;:]+$/g, '').trim().replace(/[,.!?]+$/, '')}
+    function withTime(sentence, phrase) {let clean = removePastTimePhrase(sentence); if (!clean) clean = sentence.replace(/[,.!?]+$/, ''); let first = clean.charAt(0); if (first !== 'I') clean = first.toLowerCase() + clean.slice(1); return `${phrase}, ${clean}.`}
+    function buildDidQuestion(word, subject) {const clean = removePastTimePhrase(word.ex); const at = clean.toLowerCase().indexOf(word.w.toLowerCase()); if (at < 0) return `Did ${subject} ${word.base}?`; const remainder = clean.slice(at + word.w.length).replace(/[,.!?]+$/, '').trim(); return `Did ${subject} ${word.base}${remainder ? ' ' + remainder : ''}?`}
+    function replaceTarget(sentence, word, replacement) {return sentence.replace(new RegExp(escRegExp(word.w), 'i'), replacement)}
+    function addQuestion(bank, word, type, variant, prompt, answer, options = [], sentence = '', mode = 'choice') {
+      bank.push({id: `${word.base}::${type}::${variant}`, word, type, variant, prompt, answer, options, sentence, mode});
+    }
+    function buildQuestionBank() {
+      const bank = [];
+      const baseDistractors = WORDS.map(x => x.base);
+      const pastDistractors = WORDS.map(x => x.w);
+      for (const word of WORDS) {
+        // Identify the infinitive from the Past Simple form.
+        addQuestion(bank, word, 'forms', 'main', `What is the base verb for <em>${escapeHtml(word.w)}</em>?`, word.base, uniqueOptions(word.base, baseDistractors.filter(x => x !== word.base)));
+        // Select the Past Simple form from an infinitive.
+        addQuestion(bank, word, 'past', 'main', `Choose the past form of <em>${escapeHtml(word.base)}</em>.`, word.w, uniqueOptions(word.w, pastDistractors.filter(x => x !== word.w)));
+        // Six different sentence contexts for the same verb.
+        TIME_PHRASES.forEach((phrase, i) => {
+          const sentence = withTime(word.ex, phrase);
+          const blank = replaceTarget(sentence, word, '_____');
+          addQuestion(bank, word, 'context', `context-${i + 1}`, 'Complete the sentence. Choose the correct word.', word.w, uniqueOptions(word.w, pastDistractors), blank);
+        });
+        // Three distinct typed prompts.
+        const typedPrompts = ['Write the past form.', 'Type the past form of this verb.', 'Write this verb in the past.'];
+        typedPrompts.forEach((prompt, i) => addQuestion(bank, word, 'detective', `typed-${i + 1}`, prompt, word.w, [], `BASE FORM: ${word.base.toUpperCase()}`, 'typed'));
+        // Convert affirmative examples into negative sentences; then choose the correct version.
+        [0, 2, 4].forEach((timeIndex, i) => {
+          const positive = withTime(word.ex, TIME_PHRASES[timeIndex]);
+          const correct = replaceTarget(positive, word, `didn't ${word.base}`);
+          const wrongPast = normalize(word.w) === normalize(word.base) ? `${word.base}ed` : word.w;
+          const wrong1 = replaceTarget(positive, word, `didn't ${wrongPast}`);
+          const wrong2 = replaceTarget(positive, word, `doesn't ${word.base}`);
+          const wrong3 = replaceTarget(positive, word, `don't ${word.w}`);
+          addQuestion(bank, word, 'negative', `negative-${i + 1}`, 'Choose the correct negative sentence.', correct, shuffle([correct, wrong1, wrong2, wrong3]), positive);
+        });
+        // Four different Past Simple questions with DID + subject + base form.
+        QUESTION_SUBJECTS.forEach((subject, i) => {
+          const time = ['yesterday', 'last weekend', 'two days ago', 'last year'][i];
+          const correct = buildDidQuestion(word, subject);
+          const clean = removePastTimePhrase(word.ex); const at = clean.toLowerCase().indexOf(word.w.toLowerCase()); const remainder = at < 0 ? '' : clean.slice(at + word.w.length).replace(/[,.!?]+$/, '').trim();
+          const tail = remainder ? ` ${remainder}` : '';
+          const pastMistake = normalize(word.w) === normalize(word.base) ? `${word.base}ed` : word.w;
+          const wrong = [`Did ${subject} ${pastMistake}${tail}?`, `Does ${subject} ${word.base}${tail}?`, `Did ${subject} ${thirdPerson(word.base)}${tail}?`];
+          addQuestion(bank, word, 'didquestion', `question-${i + 1}`, 'Choose the correct question.', correct, shuffle([correct, ...wrong]));
+        });
+        // Three fill-in questions reinforcing the base form after DIDN'T.
+        [1, 3, 5].forEach((timeIndex, i) => {
+          const negative = replaceTarget(withTime(word.ex, TIME_PHRASES[timeIndex]), word, `didn't ${word.base}`);
+          const blank = negative.replace(new RegExp(escRegExp(word.base), 'i'), '_____');
+          const options = uniqueOptions(word.base, [word.w, thirdPerson(word.base), ingForm(word.base), ...baseDistractors]);
+          addQuestion(bank, word, 'afterdid', `after-did-${i + 1}`, 'Complete the sentence. Use the base verb after DIDN’T.', word.base, options, blank);
+        });
+        // Correct spelling and meaning checks.
+        const spellingWrong = [`${word.base}ed`, `${word.base.replace(/e$/, '')}ed`, `${word.base.replace(/y$/i, '')}ied`, ...pastDistractors.filter(x => x !== word.w)];
+        addQuestion(bank, word, 'spelling', 'main', 'Choose the correct spelling.', word.w, uniqueOptions(word.w, spellingWrong));
+        addQuestion(bank, word, 'translation', 'main', `Which verb means <em>“${escapeHtml(word.es)}”</em>?`, word.base, uniqueOptions(word.base, baseDistractors.filter(x => x !== word.base)));
+      }
+      return bank;
+    }
+    const QUESTION_BANK = buildQuestionBank();
+    function readUsedQuestionIds() {try {const raw = localStorage.getItem(HISTORY_KEY); return new Set(raw ? JSON.parse(raw) : [])} catch (e) {return new Set()} }
+    function saveUsedQuestionIds() {try {localStorage.setItem(HISTORY_KEY, JSON.stringify([...state.usedIds]))} catch (e) {/* The session still prevents repeats if storage is unavailable. */} }
+    function getAvailableQuestions() {
+      const used = readUsedQuestionIds();
+      return QUESTION_BANK.filter(q => !used.has(q.id));
+    }
+    // Assign one unused question per verb to each participant, so no participant sees the same target verb twice.
+    // Across participants, the algorithm balances use of each verb and never reuses a question ID.
+    function buildDeckForParticipants(names, available) {
+      const pools = new Map();
+      for (const q of available) {if (!pools.has(q.word.base)) pools.set(q.word.base, []); pools.get(q.word.base).push(q)}
+      for (const list of pools.values()) shuffleInPlace(list);
+      const assignments = [];
+      for (let p = 0; p < names.length; p++) {
+        const personalWords = new Set();
+        const personalQuestions = [];
+        while (personalQuestions.length < QUESTIONS_PER_PARTICIPANT) {
+          const candidates = [...pools.entries()].filter(([base, questions]) => questions.length > 0 && !personalWords.has(base));
+          if (!candidates.length) return null;
+          const maxRemaining = Math.max(...candidates.map(([, questions]) => questions.length));
+          const bestBalanced = candidates.filter(([, questions]) => questions.length === maxRemaining);
+          const [base, questions] = bestBalanced[Math.floor(Math.random() * bestBalanced.length)];
+          personalWords.add(base);
+          personalQuestions.push(questions.pop());
+        }
+        assignments.push({name: names[p], questions: shuffle(personalQuestions)});
+      }
+      const queue = [];
+      for (let q = 0; q < QUESTIONS_PER_PARTICIPANT; q++) {
+        for (let p = 0; p < assignments.length; p++) {
+          queue.push({...assignments[p].questions[q], participantIndex: p, participantQuestion: q + 1});
+        }
+      }
+      return queue;
+    }
+    function shuffleInPlace(a) {for (let i = a.length - 1; i > 0; i--) {const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]} return a}
+    function updateCapacity() {
+      if (!$('capacityNote')) return;
+      const n = +$('teamCount').value;
+      const needed = n * QUESTIONS_PER_PARTICIPANT;
+      const available = getAvailableQuestions();
+      const uniqueVerbs = new Set(available.map(q => q.word.base)).size;
+      const enough = available.length >= needed && uniqueVerbs >= QUESTIONS_PER_PARTICIPANT && !!buildDeckForParticipants(Array.from({length: n}, (_, i) => `Participant ${i + 1}`), available);
+      const explanation = uniqueVerbs < QUESTIONS_PER_PARTICIPANT ? `There are only ${uniqueVerbs} different verbs left. Reset the used questions to play again.` : available.length < needed ? `This game needs ${needed} new questions. Reset the used questions or reduce the number of players.` : 'You can start the game.';
+      $('capacityNote').innerHTML = `<b>${available.length} new questions for ${uniqueVerbs} different verbs.</b> Each player needs 25 different verbs (${needed} questions total). ${enough ? 'You can start the game.' : explanation}`;
+      $('startBtn').disabled = !enough;
+    }
+    function resetQuestionHistory() {if (!confirm('Clear the used-question history on this browser? Questions from previous games may appear again.')) return; try {localStorage.removeItem(HISTORY_KEY)} catch (e) { } updateCapacity(); alert('Question history cleared.')}
+    let state = {teams: [], idx: 0, deck: [], answered: false, timer: null, timeLeft: 30, timeLimit: 30, correct: 0, streak: 0, bestStreak: 0, learned: [], hintUsed: false, question: null, currentItem: null, usedIds: new Set()};
+    function startGame() {
+      const available = getAvailableQuestions();
+      const names = [...document.querySelectorAll('#teamInputs input')].map((x, i) => x.value.trim() || `Participant ${i + 1}`);
+      const queue = buildDeckForParticipants(names, available);
+      if (!queue) {updateCapacity(); alert('There are not enough unused questions and distinct verbs for this setup. Reset the used questions or reduce the number of players.'); return }
+      // Reserve every question as soon as the game starts, not only when it appears on screen.
+      const usedIds = readUsedQuestionIds();
+      queue.forEach(q => usedIds.add(q.id));
+      state = {teams: names.map((name, i) => ({name, score: 0, streak: 0, questionsAnswered: 0, color: ['var(--lime)', 'var(--cyan)', 'var(--pink)', 'var(--gold)'][i % 4]})), idx: 0, deck: queue, answered: false, timer: null, timeLeft: +$('timeLimit').value, timeLimit: +$('timeLimit').value, correct: 0, streak: 0, bestStreak: 0, learned: [], hintUsed: false, question: null, currentItem: null, usedIds};
+      saveUsedQuestionIds();
+      showScreen('game'); renderQuestion();
+    }
+    function renderQuestion() {
+      stopTimer();
+      const item = state.deck[state.idx];
+      if (!item) {endGame(); return }
+      state.currentItem = item; state.question = item; state.answered = false; state.hintUsed = false;
+      const participant = state.teams[item.participantIndex];
+      state.usedIds.add(item.id); saveUsedQuestionIds();
+      $('questionCounter').textContent = `${String(item.participantQuestion).padStart(2, '0')} / ${QUESTIONS_PER_PARTICIPANT}`;
+      $('currentTeam').textContent = participant.name;
+      $('roundType').textContent = ({forms: 'BASE VERB', past: 'PAST FORM', context: 'COMPLETE', detective: 'WRITE THE PAST', negative: 'NEGATIVE', didquestion: 'QUESTIONS', afterdid: 'AFTER DIDN’T', spelling: 'SPELLING', translation: 'MEANING'})[item.type];
+      $('categoryTag').textContent = '✦ ' + CAT_NAMES[item.word.cat].toUpperCase();
+      $('prompt').innerHTML = item.prompt;
+      $('feedback').innerHTML = ''; $('nextBtn').classList.add('hidden'); $('hintBtn').disabled = false; $('hintBtn').classList.remove('hidden'); $('timer').classList.remove('low');
+      $('progressBar').style.width = `${state.idx / state.deck.length * 100}%`;
+      const body = $('questionBody'); body.innerHTML = '';
+      if (item.sentence) {const box = document.createElement('div'); box.className = 'sentence'; box.textContent = item.sentence; body.appendChild(box)}
+      if (item.mode === 'typed') {
+        const row = document.createElement('div'); row.className = 'type-answer'; const input = document.createElement('input'); input.id = 'typedAnswer'; input.placeholder = 'Write your answer…'; input.autocomplete = 'off'; input.setAttribute('aria-label', 'Past Simple answer'); const btn = document.createElement('button'); btn.className = 'btn primary'; btn.textContent = 'CHECK'; btn.onclick = submitTyped; input.addEventListener('keydown', e => {if (e.key === 'Enter') submitTyped()}); row.append(input, btn); body.appendChild(row); setTimeout(() => input.focus(), 80);
+      } else {
+        const grid = document.createElement('div'); grid.className = 'options'; item.options.forEach((option, i) => {const b = document.createElement('button'); b.className = 'option'; b.innerHTML = `<span class="letter">${'ABCD'[i]}</span><span>${escapeHtml(option)}</span>`; b.onclick = () => checkAnswer(option, b); grid.appendChild(b)}); body.appendChild(grid);
+      }
+      renderSidebar(); startTimer();
+    }
+    function submitTyped() {const inp = $('typedAnswer'); if (!inp || state.answered) return; checkAnswer(inp.value.trim(), null)}
+    function explainWord(w) {return `<b>${escapeHtml(w.base)} → ${escapeHtml(w.w)}</b> (${escapeHtml(w.es)}). ${escapeHtml(w.def)}<br><i>Example: “${escapeHtml(w.ex)}”</i>`}
+    function checkAnswer(value, button) {
+      if (state.answered) return;
+      const q = state.question, participant = state.teams[state.currentItem.participantIndex]; const ok = normalize(value) === normalize(q.answer); state.answered = true; stopTimer();
+      let points = ok ? 100 : 0;
+      if (ok) {if (state.hintUsed) points -= 20; participant.score += points; participant.streak++; state.streak = participant.streak; state.correct++; if (participant.streak > state.bestStreak) state.bestStreak = participant.streak; if (participant.streak > 0 && participant.streak % 3 === 0) {participant.score += 25; points += 25} }
+      else {participant.streak = 0; state.streak = 0}
+      participant.questionsAnswered++;
+      if (!state.learned.some(x => x.base === q.word.base)) state.learned.push(q.word);
+      if (button) {document.querySelectorAll('.option').forEach(b => {b.disabled = true; const txt = b.innerText.replace(/^[A-D]\s*/, '').trim(); if (normalize(txt) === normalize(q.answer)) b.classList.add('correct'); else if (b === button && !ok) b.classList.add('wrong')})}
+      else {const inp = $('typedAnswer'); if (inp) inp.disabled = true; const btn = inp?.nextElementSibling; if (btn) btn.disabled = true}
+      const fb = $('feedback'); const streakMsg = ok && participant.streak % 3 === 0 ? ' Streak bonus: +25 points!' : ''; fb.innerHTML = `<div class="feedback-box ${ok ? 'good' : 'bad'}"><strong>${ok ? '✓ Correct!' : '✗ Not quite.'} ${ok ? `+${points} points.` : 'No points this turn.'}${streakMsg}</strong><span>${explainWord(q.word)}</span></div>`;
+      $('hintBtn').disabled = true; $('nextBtn').classList.remove('hidden'); $('nextBtn').focus(); renderSidebar();
+    }
+    function useHint() {if (state.answered || state.hintUsed) return; state.hintUsed = true; const w = state.question.word; let hint = state.question.type === 'detective' ? `First letter: “${w.w[0].toUpperCase()}” · ${w.w.length} characters (including spaces).` : w.hint; $('feedback').innerHTML = `<div class="feedback-box"><strong>💡 Hint (−20 points if correct)</strong><span>${escapeHtml(hint)}</span></div>`; $('hintBtn').disabled = true}
+    function revealAnswer(message) {const w = state.question.word, participant = state.teams[state.currentItem.participantIndex]; participant.questionsAnswered++; $('feedback').innerHTML = `<div class="feedback-box bad"><strong>${message}</strong><span>${explainWord(w)}</span></div>`; document.querySelectorAll('.option').forEach(b => {b.disabled = true; const txt = b.innerText.replace(/^[A-D]\s*/, '').trim(); if (normalize(txt) === normalize(state.question.answer)) b.classList.add('correct')}); const input = $('typedAnswer'); if (input) input.disabled = true; $('hintBtn').disabled = true; $('nextBtn').classList.remove('hidden');}
+    function skipQuestion() {if (state.answered) return; state.answered = true; stopTimer(); const participant = state.teams[state.currentItem.participantIndex]; participant.streak = 0; state.streak = 0; if (!state.learned.some(x => x.base === state.question.word.base)) state.learned.push(state.question.word); revealAnswer('Question skipped.'); renderSidebar()}
+    function nextQuestion() {state.idx++; if (state.idx >= state.deck.length) {endGame(); return } renderQuestion()}
+    function startTimer() {state.timeLeft = state.timeLimit; updateTimer(); if (!state.timeLimit) {$('timer').textContent = '⏱ NO TIMER'; return } state.timer = setInterval(() => {state.timeLeft--; updateTimer(); if (state.timeLeft <= 0) {stopTimer(); if (!state.answered) {state.answered = true; const participant = state.teams[state.currentItem.participantIndex]; participant.streak = 0; state.streak = 0; if (!state.learned.some(x => x.base === state.question.word.base)) state.learned.push(state.question.word); revealAnswer('Time is up!'); renderSidebar()} } }, 1000)}
+    function updateTimer() {if (!state.timeLimit) {$('timer').textContent = '⏱ NO TIMER'; return } $('timer').textContent = `⏱ ${state.timeLeft}s`; $('timer').classList.toggle('low', state.timeLeft <= 7)}
+    function stopTimer() {if (state.timer) {clearInterval(state.timer); state.timer = null} }
+    function renderSidebar() {
+      $('scoreboard').innerHTML = state.teams.map(t => `<div class="score-row"><span class="score-name"><i class="dot" style="background:${t.color}"></i>${escapeHtml(t.name)} <small style="color:#84909a;font-weight:700">${t.questionsAnswered}/25</small></span><b class="score-num">${t.score}</b></div>`).join('');
+      $('correctStat').textContent = state.correct; $('streakStat').textContent = state.teams[state.currentItem?.participantIndex]?.streak || 0; $('wordsStat').textContent = state.learned.length; $('usedWords').innerHTML = state.learned.length ? state.learned.map(w => `<span class="word-chip">${escapeHtml(w.base)} → ${escapeHtml(w.w)}</span>`).join('') : '<span class="empty">Your verb collection will appear here.</span>';
+    }
+    function endGame() {
+      stopTimer(); showScreen('results'); const sorted = [...state.teams].sort((a, b) => b.score - a.score), top = sorted[0], tie = sorted.length > 1 && sorted[1].score === top.score;
+      $('winnerTitle').innerHTML = tie ? '<span>IT\'S A TIE!</span>' : `${escapeHtml(top.name.toUpperCase())} <span>WINS!</span>`;
+      $('finalScores').innerHTML = sorted.map((t, i) => `<div class="score-row"><span class="score-name">${i === 0 ? '🏆 ' : ''}${escapeHtml(t.name)} <small style="color:#84909a;font-weight:700">${t.questionsAnswered}/25 questions</small></span><b class="score-num">${t.score}</b></div>`).join('');
+      $('finalWordCount').textContent = `${state.deck.length} questions · ${state.learned.length} verbs`;
+      $('learnedList').innerHTML = state.learned.map(w => `<div class="learned-item"><strong>${escapeHtml(w.base)} → ${escapeHtml(w.w)}</strong> <small>· ${escapeHtml(w.es)}</small><p>${escapeHtml(w.def)}</p><small>Example: ${escapeHtml(w.ex)}</small></div>`).join('') || '<p class="note">No verbs were recorded.</p>';
+    }
+    function downloadVocabulary() {const lines = ['PAST TENSE QUEST — A1–A2 PAST SIMPLE', '', `Participants: ${state.teams.map(t => t.name).join(', ')}`, '', ...state.learned.flatMap(w => [`${w.base} → ${w.w} — ${w.es}`, `Rule: ${w.def}`, `Example: ${w.ex}`, ''])]; const blob = new Blob([lines.join('\n')], {type: 'text/plain;charset=utf-8'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'past-tense-quest-A1-A2-word-list.txt'; a.click(); URL.revokeObjectURL(a.href)}
+    function restartGame() {showSetup()}
+    renderTeamInputs(); updateCapacity();
+  </script>
+</body>
+
+</html>
